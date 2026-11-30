@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Exam Preparation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              200: '#FECACA',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+            },
+            emerald: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              200: '#BBF7D0',
+              500: '#22C55E',
+              600: '#16A34A',
+              700: '#15803D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+    .offwhite-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+    /* Custom scrollbar for topic & question pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-800">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button onclick="switchView('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-crimson-600 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm group-hover:bg-crimson-700 transition">
+          FE
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-900 block leading-none">
+            Final Exam Preparation
+          </span>
+          <span class="text-[11px] font-medium text-slate-500 hidden sm:inline-block">
+            Grade 5 Mathematics • Semester 1 Interactive Hub
+          </span>
+        </div>
+      </button>
+
+      <!-- Main Menu Navigation (Strictly Separated Views) -->
+      <nav class="flex items-center gap-1.5 sm:gap-2" aria-label="Main Navigation">
+        <button id="nav-home" onclick="switchView('home')" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Home</span>
+        </button>
+        <button id="nav-materials" onclick="switchView('materials')" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Study Materials</span>
+        </button>
+        <button id="nav-practice" onclick="switchView('practice')" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span>Exam Practice</span>
+          <span id="nav-badge" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-100 text-emerald-700 font-bold">0/38</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== VIEW 1: HOME / DASHBOARD ==================== -->
+    <section id="view-home" class="animate-fade space-y-8">
+      <!-- Hero Banner -->
+      <div class="soft-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-crimson-50 rounded-full -mr-20 -mt-20 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-emerald-50 rounded-full -ml-16 -mb-16 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-50 border border-crimson-200 text-crimson-700 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-crimson-600"></span>
+            Non-Calculator Exam Readiness • Grade 5 Math
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+            Final Exam Preparation
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            An interactive self-study and exam practice platform designed to help you master every Semester 1 mathematics concept—from <strong>Coordinate Grids, Translation &amp; Reflection</strong> to geometry, fractions, percentages, and ratios—without a calculator.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="pt-3 flex flex-wrap items-center gap-3 sm:gap-4">
+            <button onclick="switchView('materials')" class="px-6 py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Explore Study Materials</span>
+            </button>
+            <button onclick="switchView('practice')" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Start Exam Practice</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Summary & Quick Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="soft-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-500">Overall Completion</span>
+            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-baseline gap-2">
+              <span id="dash-completed" class="text-3xl font-display font-bold text-slate-900">0</span>
+              <span class="text-sm font-medium text-slate-500">/ 38 questions completed</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+              <div id="dash-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="soft-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-500">Special Focus Topic</span>
+            <span class="p-2 rounded-xl bg-crimson-50 text-crimson-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+          </div>
+          <div class="mt-4">
+            <h3 class="font-bold text-slate-900 text-base">Coordinate Grids, Translation &amp; Reflection</h3>
+            <p class="text-xs text-slate-500 mt-1">Step-by-step visual guide on plotting $(x, y)$, sliding shapes, and mirror lines.</p>
+            <button onclick="openTopicMaterial(0)" class="mt-3 text-xs font-bold text-crimson-600 hover:text-crimson-700 inline-flex items-center gap-1">
+              Jump to Coordinate Guide →
+            </button>
+          </div>
+        </div>
+
+        <div class="soft-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-500">Exam Strategy Reminder</span>
+            <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600">
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> No calculators allowed in Paper 1 or Paper 2.</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> Always verify units ($\text{cm}, \text{cm}^2, \text{m}, \text{m}^2, ^\circ, \$$).</li>
+            <li class="flex items-start gap-2"><span class="text-crimson-600 font-bold">💡</span> Use the <strong>Material Hint</strong> button whenever stuck!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Topic Quick Directory -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-xl font-bold text-slate-900">7 Core Study Topics</h2>
+          <button onclick="switchView('results')" class="text-xs font-semibold text-slate-500 hover:text-crimson-600 transition">
+            View Results Summary →
+          </button>
+        </div>
+        <div id="home-topics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDY MATERIALS ==================== -->
+    <section id="view-materials" class="hidden animate-fade">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        <!-- Sidebar Table of Contents -->
+        <aside class="w-full lg:w-72 shrink-0 soft-card rounded-2xl p-4 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Topics Directory</span>
+            <span class="text-xs font-semibold text-crimson-600">7 Topics</span>
+          </div>
+          <div id="materials-toc" class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+            <!-- Populated by JS -->
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 hidden lg:block">
+            <button onclick="switchView('practice')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5">
+              <span>Ready? Go to Exam Practice</span>
+              <span>→</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Study Material Reader -->
+        <article id="material-content-area" class="flex-1 w-full soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXAM PRACTICE ==================== -->
+    <section id="view-practice" class="hidden animate-fade space-y-6">
+      <!-- Top Progress & Navigator Bar -->
+      <div class="soft-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="q-section-tag" class="px-2.5 py-0.5 rounded-lg bg-crimson-50 text-crimson-700 text-xs font-bold">
+                Section
+              </span>
+              <span id="q-topic-tag" class="text-xs font-semibold text-slate-500">
+                Topic
+              </span>
+            </div>
+            <h2 id="q-progress-label" class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1">
+              Question 1 of 38
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleNavDrawer()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <span>All Questions</span>
+            </button>
+            <button onclick="switchView('results')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              Finish &amp; View Results
+            </button>
+          </div>
+        </div>
+
+        <!-- Emerald Green Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-semibold text-slate-500">
+            <span id="practice-status-summary">0 Completed • 38 Remaining</span>
+            <span id="practice-percent-text" class="text-emerald-600 font-bold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="practice-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Question Grid Navigator -->
+        <div id="question-nav-drawer" class="hidden pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+            <span class="font-bold text-slate-600">Jump to Question:</span>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></span> Completed</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-crimson-500 inline-block"></span> Needs Retry</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Unanswered</span>
+            </div>
+          </div>
+          <div id="question-grid-buttons" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-13 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div class="soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <!-- Question Header + Material Hint Trigger -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="q-number-pill" class="px-3 py-1 rounded-xl bg-slate-900 text-white text-xs font-bold">Q1</span>
+              <span id="q-marks-pill" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">[1 mark]</span>
+              <span id="q-state-badge" class="hidden px-2.5 py-1 rounded-xl text-xs font-bold"></span>
+            </div>
+          </div>
+
+          <!-- Mandatory Pop-up Hint Button -->
+          <button onclick="openHintModal()" class="self-start px-4 py-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-100 border border-crimson-200 text-crimson-700 font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs">
+            <span>💡 View Material Hint</span>
+          </button>
+        </div>
+
+        <!-- Question Prompt & Optional Relevant Diagram -->
+        <div id="q-body" class="space-y-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Input Fields Area (Fill-in-the-blank / Short Text / Textarea) -->
+        <div id="q-inputs-area" class="space-y-4 pt-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Immediate Feedback Banner -->
+        <div id="q-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Action Row: Check Answer & Prev/Next Navigation -->
+        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button id="btn-check-answer" onclick="checkCurrentAnswer()" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Check Answer</span>
+          </button>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2.5">
+            <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-sm transition">
+              ← Previous
+            </button>
+            <button id="btn-next-q" onclick="navigateQuestion(1)" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FINAL RESULTS SUMMARY ==================== -->
+    <section id="view-results" class="hidden animate-fade space-y-6">
+      <div class="soft-card rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="font-display text-3xl font-bold text-slate-900">Practice Results Summary</h2>
+          <p id="results-motivation" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+            Keep practicing step by step! Every question you master builds confidence for your exam.
+          </p>
+        </div>
+
+        <!-- Score Percentage Circle / Card -->
+        <div class="py-4">
+          <div class="inline-flex flex-col items-center justify-center px-8 py-5 rounded-3xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Overall Mastery Score</span>
+            <span id="results-percentage" class="font-display text-5xl font-bold text-emerald-600 mt-1">0%</span>
+            <span id="results-score-fraction" class="text-xs font-semibold text-slate-500 mt-1">0 of 38 questions completed</span>
+          </div>
+        </div>
+
+        <!-- Breakdown Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500 block">Attempted</span>
+            <span id="stat-attempted" class="text-2xl font-display font-bold text-slate-900 mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="text-xs font-semibold text-emerald-700 block">Correct / Done</span>
+            <span id="stat-correct" class="text-2xl font-display font-bold text-emerald-700 mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-crimson-50 border border-crimson-200">
+            <span class="text-xs font-semibold text-crimson-700 block">Needs Retry</span>
+            <span id="stat-incorrect" class="text-2xl font-display font-bold text-crimson-700 mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500 block">Unanswered</span>
+            <span id="stat-unanswered" class="text-2xl font-display font-bold text-slate-600 mt-1 block">38</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-review-incorrect" onclick="reviewIncorrectQuestion()" class="px-5 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm transition shadow-sm">
+            Review Incorrect Questions
+          </button>
+          <button onclick="switchView('materials')" class="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+            Back to Study Materials
+          </button>
+          <button onclick="promptResetProgress()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+            Restart Practice
+          </button>
+        </div>
+
+        <!-- Inline Reset Confirmation Banner (No alert/confirm used) -->
+        <div id="reset-confirm-box" class="hidden p-4 rounded-2xl bg-crimson-50 border border-crimson-200 text-left flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-semibold text-crimson-800">
+            Reset all 38 answers and start fresh from Question 1?
+          </span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="confirmResetProgress()" class="px-3.5 py-1.5 rounded-lg bg-crimson-600 text-white text-xs font-bold hover:bg-crimson-700">
+              Yes, Reset
+            </button>
+            <button onclick="cancelResetProgress()" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-slate-50/70 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span class="font-semibold text-slate-700">Final Exam Preparation • Grade 5 Mathematics</span>
+      <span class="font-medium text-slate-600">Developed by Syifa</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MATERIAL HINT POP-UP MODAL ==================== -->
+  <div id="hint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="closeHintOnBackdrop(event)">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade" onclick="event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-crimson-50 border-b border-crimson-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">💡</span>
+          <h3 id="hint-modal-title" class="font-display font-bold text-base sm:text-lg text-crimson-800">
+            Material Hint &amp; Clue
+          </h3>
+        </div>
+        <button onclick="closeHintModal()" aria-label="Close Hint" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:text-crimson-600 flex items-center justify-center border border-slate-200 transition font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="hint-modal-body" class="p-6 space-y-4 text-sm text-slate-700 leading-relaxed max-h-[70vh] overflow-y-auto">
+        <!-- Populated dynamically with targeted clue -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-[11px] font-medium text-slate-400">Try solving it step by step!</span>
+        <button onclick="closeHintModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+          Got It, Back to Question
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STUDY MATERIALS DATA (7 TOPICS - COORDINATE GRIDS FEATURED FIRST)
+    // =========================================================================
+    const STUDY_TOPICS = [
+      {
+        id: 'coordinates',
+        badge: 'Special Focus Topic',
+        title: 'Coordinate Grids, Translation & Reflection',
+        shortTitle: 'Coordinate Grids (Focus)',
+        summary: 'Plotting (x, y) including half-units, sliding shapes via translation, and flipping across mirror lines.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-crimson-50 text-crimson-700 text-xs font-bold mb-2">Special Focus Topic</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Coordinate Grids, Translation &amp; Reflection</h2>
+              <p class="text-slate-600 text-sm mt-1">Master the golden rule of coordinate movement, half-unit grid lines, sliding shapes, and mirror line reflections.</p>
+            </div>
+
+            <!-- Interactive SVG Visual Guide -->
+            <div class="offwhite-card rounded-2xl p-4 sm:p-6">
+              <h3 class="font-bold text-sm text-slate-800 mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                Visual Guide: Coordinates, Half-Units &amp; Reflection Across y = -1
+              </h3>
+              <div class="flex flex-col md:flex-row items-center gap-6">
+                <svg viewBox="0 0 320 300" class="w-full max-w-[300px] h-auto bg-white rounded-xl border border-slate-200 p-2 shrink-0">
+                  <g stroke="#E2E8F0" stroke-width="1">
+                    <line x1="32" y1="16" x2="32" y2="272"/><line x1="64" y1="16" x2="64" y2="272"/>
+                    <line x1="96" y1="16" x2="96" y2="272"/><line x1="160" y1="16" x2="160" y2="272"/>
+                    <line x1="192" y1="16" x2="192" y2="272"/><line x1="224" y1="16" x2="224" y2="272"/>
+                    <line x1="256" y1="16" x2="256" y2="272"/><line x1="288" y1="16" x2="288" y2="272"/>
+                    <line x1="32" y1="16" x2="288" y2="16"/><line x1="32" y1="48" x2="288" y2="48"/>
+                    <line x1="32" y1="80" x2="288" y2="80"/><line x1="32" y1="112" x2="288" y2="112"/>
+                    <line x1="32" y1="176" x2="288" y2="176"/><line x1="32" y1="208" x2="288" y2="208"/>
+                    <line x1="32" y1="240" x2="288" y2="240"/><line x1="32" y1="272" x2="288" y2="272"/>
+                  </g>
+                  <line x1="24" y1="144" x2="296" y2="144" stroke="#0F172A" stroke-width="2"/>
+                  <line x1="128" y1="10" x2="128" y2="280" stroke="#0F172A" stroke-width="2"/>
+                  <line x1="28" y1="176" x2="292" y2="176" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4"/>
+                  <text x="235" y="170" fill="#DC2626" font-size="10" font-weight="bold">Mirror y = -1</text>
+                  <text x="292" y="138" font-size="11" font-weight="bold" fill="#0F172A">x</text>
+                  <text x="134" y="18" font-size="11" font-weight="bold" fill="#0F172A">y</text>
+                  <text x="116" y="157" font-size="10" fill="#64748B">0</text>
+                  <text x="60" y="157" font-size="10" fill="#64748B">-2</text>
+                  <text x="189" y="157" font-size="10" fill="#64748B">2</text>
+                  <text x="114" y="84" font-size="10" fill="#64748B">2</text>
+                  <text x="114" y="52" font-size="10" fill="#64748B">3</text>
+                  <text x="110" y="244" font-size="10" fill="#64748B">-3</text>
+                  <circle cx="64" cy="64" r="4.5" fill="#16A34A"/>
+                  <text x="34" y="57" font-size="10" font-weight="bold" fill="#15803D">A(-2, 2.5)</text>
+                  <circle cx="192" cy="112" r="4.5" fill="#0F172A"/>
+                  <text x="200" y="110" font-size="10" font-weight="bold" fill="#0F172A">P(2, 1)</text>
+                  <line x1="192" y1="116" x2="192" y2="172" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  <line x1="192" y1="180" x2="192" y2="236" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  <text x="198" y="140" font-size="9" fill="#DC2626" font-weight="bold">2 units</text>
+                  <text x="198" y="212" font-size="9" fill="#16A34A" font-weight="bold">2 units</text>
+                  <circle cx="192" cy="240" r="4.5" fill="#16A34A"/>
+                  <text x="200" y="244" font-size="10" font-weight="bold" fill="#15803D">P'(2, -3)</text>
+                </svg>
+
+                <div class="space-y-3 text-sm text-slate-700">
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                    <p class="font-bold text-slate-900">1. Golden Rule: "Walk Along, Then Go Up or Down"</p>
+                    <p class="text-xs text-slate-600 mt-1">In <strong>(x, y)</strong>, always read the <strong>x-axis first</strong> (left = negative, right = positive), then the <strong>y-axis second</strong> (down = negative, up = positive).</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                    <p class="font-bold text-emerald-700">2. Reading Half-Units (e.g., 2.5)</p>
+                    <p class="text-xs text-slate-600 mt-1">Halfway between 2 and 3 is <strong>2.5</strong>. Point A at x = -2 and halfway between y = 2 and y = 3 is <strong>(-2, 2.5)</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Translation & Reflection Rules -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2.5">
+                <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-xs">Rule A</span>
+                  Translation (Sliding Shapes)
+                </h3>
+                <p class="text-sm text-slate-600">A translation slides every vertex by the exact same horizontal and vertical steps without turning or flipping:</p>
+                <ul class="text-xs space-y-1.5 text-slate-700 bg-slate-50 p-3 rounded-xl">
+                  <li><strong>Right (+):</strong> Add to x &nbsp;|&nbsp; <strong>Left (−):</strong> Subtract from x</li>
+                  <li><strong>Up (+):</strong> Add to y &nbsp;|&nbsp; <strong>Down (−):</strong> Subtract from y</li>
+                </ul>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2.5">
+                <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-crimson-100 text-crimson-700 text-xs">Rule B</span>
+                  Reflection (Mirror Lines)
+                </h3>
+                <p class="text-sm text-slate-600">Every vertex and its reflected image sit at the exact same perpendicular distance on opposite sides of the mirror line:</p>
+                <ul class="text-xs space-y-1.5 text-slate-700 bg-slate-50 p-3 rounded-xl">
+                  <li><strong>Across x-axis (y = 0):</strong> (x, y) → (x, -y)</li>
+                  <li><strong>Across y-axis (x = 0):</strong> (x, y) → (-x, y)</li>
+                  <li><strong>Horizontal line y = k:</strong> Count squares to y = k, then count the same distance past it!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'angles',
+        badge: 'Topic 1',
+        title: 'Angles & Geometric Reasoning',
+        shortTitle: 'Angles & Reasoning',
+        summary: 'Angle types, straight lines (180°), angles at a point (360°), triangles (180°), and drawing reflex angles.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Topic 1</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Angles &amp; Geometric Reasoning</h2>
+              <p class="text-slate-600 text-sm mt-1">Classify angle sizes, calculate missing angles using geometric rules, and draw reflex angles with a 180° protractor.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3.5">Angle Type / Rule</th>
+                    <th class="p-3.5">Definition &amp; Property</th>
+                    <th class="p-3.5">Formula / Quick Check</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="p-3.5 font-semibold">Acute Angle</td><td class="p-3.5 text-slate-600">Smaller than a right angle.</td><td class="p-3.5 font-mono text-xs">Between 0° and 90° (e.g., 45°, 53°)</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Right Angle</td><td class="p-3.5 text-slate-600">Exact quarter turn; marked with a small square corner.</td><td class="p-3.5 font-mono text-xs">Exactly 90°</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Obtuse Angle</td><td class="p-3.5 text-slate-600">Greater than a right angle, smaller than a straight line.</td><td class="p-3.5 font-mono text-xs">Between 90° and 180° (e.g., 138°)</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Reflex Angle</td><td class="p-3.5 text-slate-600">Greater than a straight angle, smaller than a full turn.</td><td class="p-3.5 font-mono text-xs">Between 180° and 360° (e.g., 315°)</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Angles on a Straight Line</td><td class="p-3.5 text-slate-600">Adjacent angles along a straight line add up to half a turn.</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">a + b = 180°</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Angles at a Point</td><td class="p-3.5 text-slate-600">All angles meeting around a single vertex form a full turn.</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">a + b + c = 360°</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Vertically Opposite Angles</td><td class="p-3.5 text-slate-600">Opposite angles formed when two straight lines cross.</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">Vertically opposite angles are equal</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Angles in a Triangle</td><td class="p-3.5 text-slate-600">The three interior angles of any triangle always sum to 180°.</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">a + b + c = 180°</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+              <h3 class="font-bold text-emerald-900 text-sm">How to Draw a Reflex Angle (e.g., 315°) with a 180° Protractor</h3>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <svg viewBox="0 0 210 150" class="w-full max-w-[190px] h-auto bg-white rounded-xl border border-emerald-200 p-2 shrink-0">
+                  <line x1="105" y1="75" x2="185" y2="75" stroke="#0F172A" stroke-width="2"/>
+                  <line x1="105" y1="75" x2="162" y2="132" stroke="#0F172A" stroke-width="2"/>
+                  <path d="M 135 75 A 30 30 0 0 1 126 96" fill="none" stroke="#16A34A" stroke-width="2"/>
+                  <text x="142" y="92" font-size="10" font-weight="bold" fill="#15803D">45°</text>
+                  <path d="M 130 75 A 25 25 0 1 0 122 92" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+                  <text x="42" y="54" font-size="11" font-weight="bold" fill="#DC2626">315° (outer)</text>
+                  <circle cx="105" cy="75" r="3" fill="#0F172A"/>
+                </svg>
+                <ol class="list-decimal list-inside text-sm text-emerald-950 space-y-1">
+                  <li>Subtract the reflex angle from 360° to find the inner angle: <strong>360° − 315° = 45°</strong>.</li>
+                  <li>Draw a baseline, place the protractor center on the vertex, and mark <strong>45°</strong>.</li>
+                  <li>Draw the second arm, then draw the angle arc around the <strong>outside</strong> (the larger turn) and label it <strong>315°</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'shapes2d',
+        badge: 'Topic 2',
+        title: '2D Shapes, Quadrilaterals & Triangles',
+        shortTitle: '2D Shapes & Symmetry',
+        summary: 'Properties of quadrilaterals, lines of symmetry, triangle types, and interior angle sums.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Topic 2</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">2D Shapes, Quadrilaterals &amp; Triangles</h2>
+              <p class="text-slate-600 text-sm mt-1">Compare parallel sides, equal side lengths, right angles, and lines of symmetry across 2D polygons.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-crimson-50 border border-crimson-200 space-y-3">
+              <h3 class="font-bold text-crimson-800 text-sm">⚠️ Common Exam Traps &amp; Visual Symmetry Check</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                <div class="bg-white p-2.5 rounded-xl border border-crimson-100 text-center">
+                  <svg viewBox="0 0 100 75" class="w-full h-14 mx-auto">
+                    <rect x="25" y="12" width="50" height="50" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.8"/>
+                    <line x1="50" y1="6" x2="50" y2="68" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <line x1="18" y1="37" x2="82" y2="37" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <line x1="20" y1="7" x2="80" y2="67" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <line x1="80" y1="7" x2="20" y2="67" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  </svg>
+                  <span class="text-[11px] font-bold text-slate-800 block mt-1">Square (4 lines)</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-crimson-100 text-center">
+                  <svg viewBox="0 0 100 75" class="w-full h-14 mx-auto">
+                    <rect x="15" y="18" width="70" height="38" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+                    <line x1="50" y1="10" x2="50" y2="64" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <line x1="8" y1="37" x2="92" y2="37" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  </svg>
+                  <span class="text-[11px] font-bold text-slate-800 block mt-1">Rectangle (2 lines)</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-crimson-100 text-center">
+                  <svg viewBox="0 0 100 75" class="w-full h-14 mx-auto">
+                    <polygon points="50,10 82,37 50,64 18,37" fill="#FEF2F2" stroke="#0F172A" stroke-width="1.8"/>
+                    <line x1="50" y1="5" x2="50" y2="69" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <line x1="12" y1="37" x2="88" y2="37" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  </svg>
+                  <span class="text-[11px] font-bold text-slate-800 block mt-1">Rhombus (2 lines)</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-crimson-100 text-center">
+                  <svg viewBox="0 0 100 75" class="w-full h-14 mx-auto">
+                    <polygon points="26,18 86,18 74,56 14,56" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+                  </svg>
+                  <span class="text-[11px] font-bold text-slate-800 block mt-1">Parallelogram (0)</span>
+                </div>
+              </div>
+              <ul class="list-disc list-inside text-sm text-crimson-900 space-y-1">
+                <li><strong>"A rhombus has four equal sides and four equal angles." → False!</strong> Only a square has both; a rhombus has equal sides but only opposite angles equal.</li>
+                <li><strong>"Every quadrilateral has interior angles whose sum is 180°." → False!</strong> The interior angles of every quadrilateral add up to <strong>360°</strong>, not 180°.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'shapes3d',
+        badge: 'Topic 3',
+        title: '3D Shapes, Nets & Isometric Views',
+        shortTitle: '3D Shapes & Nets',
+        summary: 'Faces, edges, vertices, matching 3D solids to 2D nets, and isometric grid sketching.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Topic 3</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">3D Shapes, Nets &amp; Isometric Views</h2>
+              <p class="text-slate-600 text-sm mt-1">Count faces, edges, and vertices, match solids to their 2D nets, and count unit cubes on isometric grids.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3.5">3D Solid</th>
+                    <th class="p-3.5">Faces</th>
+                    <th class="p-3.5">Edges</th>
+                    <th class="p-3.5">Vertices</th>
+                    <th class="p-3.5">Net Description</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="p-3.5 font-semibold">Cube</td><td class="p-3.5">6</td><td class="p-3.5">12</td><td class="p-3.5">8</td><td class="p-3.5 text-slate-600">6 identical squares</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Rectangular Prism (Cuboid)</td><td class="p-3.5">6</td><td class="p-3.5">12</td><td class="p-3.5">8</td><td class="p-3.5 text-slate-600">6 rectangles (3 pairs of equal faces)</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Triangular Prism</td><td class="p-3.5">5</td><td class="p-3.5">9</td><td class="p-3.5">6</td><td class="p-3.5 text-slate-600">3 rectangles + 2 identical triangles</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Triangular Pyramid (Tetrahedron)</td><td class="p-3.5">4</td><td class="p-3.5">6</td><td class="p-3.5">4</td><td class="p-3.5 text-slate-600">4 triangles (1 base + 3 side faces)</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Square-Based Pyramid</td><td class="p-3.5">5</td><td class="p-3.5">8</td><td class="p-3.5">5</td><td class="p-3.5 text-slate-600">1 square base + 4 triangles</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Hexagonal Prism</td><td class="p-3.5">8</td><td class="p-3.5">18</td><td class="p-3.5">12</td><td class="p-3.5 text-slate-600">6 rectangles + 2 hexagons</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-2">
+                <h4 class="font-bold text-slate-900">Open Cube Nets &amp; Rotated Models</h4>
+                <svg viewBox="0 0 220 95" class="w-full max-w-[180px] h-auto bg-white rounded-lg border border-slate-200 p-1.5">
+                  <rect x="65" y="10" width="24" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                  <rect x="41" y="34" width="24" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                  <rect x="65" y="34" width="24" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                  <rect x="89" y="34" width="24" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                  <rect x="113" y="34" width="24" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                  <rect x="89" y="58" width="24" height="24" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3,2"/>
+                  <text x="155" y="52" font-size="9" font-weight="bold" fill="#15803D">6th square</text>
+                </svg>
+                <p class="text-xs text-slate-600 leading-relaxed">A closed cube needs 6 squares that do not overlap when folded. Rotating a cube model in space never changes the number of unit cubes on each arm or their handedness (mirror images are not the same shape).</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-2">
+                <h4 class="font-bold text-slate-900">Isometric Sketching &amp; Unit Cubes</h4>
+                <svg viewBox="0 0 220 95" class="w-full max-w-[180px] h-auto bg-white rounded-lg border border-slate-200 p-1.5">
+                  <polygon points="110,14 148,32 110,50 72,32" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.5"/>
+                  <polygon points="72,32 110,50 110,82 72,64" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                  <polygon points="110,50 148,32 148,64 110,82" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+                  <text x="156" y="54" font-size="9" font-weight="bold" fill="#0F172A">30° grid</text>
+                </svg>
+                <p class="text-xs text-slate-600 leading-relaxed">Vertical edges follow vertical grid lines; depth and width follow 30° diagonal lines. Total 1-unit cubes in a cuboid = <strong>length × width × height</strong>.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'measurement',
+        badge: 'Topic 4',
+        title: 'Perimeter, Area & Surface Area',
+        shortTitle: 'Perimeter, Area & TSA',
+        summary: 'Perimeter and area of rectangles, right triangles, cube surface area, and compound L-shapes.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Topic 4</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Perimeter, Area &amp; Surface Area</h2>
+              <p class="text-slate-600 text-sm mt-1">Perimeter measures outer boundary distance (cm, m). Area measures flat space inside (cm², m²).</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3.5">Measurement</th>
+                    <th class="p-3.5">Formula</th>
+                    <th class="p-3.5">Key Reminder</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="p-3.5 font-semibold">Perimeter of Rectangle</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">P = 2 × (length + width)</td><td class="p-3.5 text-slate-600">Add all outer boundary sides only.</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Area of Rectangle</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">A = length × width</td><td class="p-3.5 text-slate-600">Use square units (cm², m²).</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Area of Right Triangle</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">A = (base × height) ÷ 2</td><td class="p-3.5 text-slate-600">Ignore the slanted hypotenuse when finding area!</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Total Surface Area of Cube</td><td class="p-3.5 font-mono text-xs font-bold text-emerald-700">TSA = 6 × (area of 1 face)</td><td class="p-3.5 text-slate-600">A cube has 6 identical square faces.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
+              <h3 class="font-bold text-slate-900">Joining Two Identical Rectangles (Edge-to-Edge)</h3>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <svg viewBox="0 0 220 90" class="w-full max-w-[190px] h-auto bg-white rounded-xl border border-slate-200 p-2 shrink-0">
+                  <rect x="20" y="20" width="85" height="50" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+                  <rect x="105" y="20" width="85" height="50" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.8"/>
+                  <line x1="105" y1="20" x2="105" y2="70" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+                  <text x="105" y="13" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">Hidden shared edge</text>
+                </svg>
+                <ul class="list-disc list-inside text-slate-700 space-y-1 text-xs sm:text-sm">
+                  <li><strong>Area:</strong> Always twice the area of one rectangle (no overlap).</li>
+                  <li><strong>Perimeter:</strong> <strong>Never</strong> twice the perimeter of one rectangle — joining two edges hides them inside the shape, reducing the total outer perimeter by <code>2 × shared edge</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'fractions',
+        badge: 'Topic 5',
+        title: 'Fractions, Decimals & Percentages',
+        shortTitle: 'Fractions, Decimals & %',
+        summary: 'Fluent conversions, improper fractions to mixed numbers, mental 15% trick, and reverse percentages.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Topic 5</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Fractions, Decimals &amp; Percentages</h2>
+              <p class="text-slate-600 text-sm mt-1">Convert fluently and solve multi-step word problems without a calculator.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3.5">Conversion</th>
+                    <th class="p-3.5">Method</th>
+                    <th class="p-3.5">Exam Example</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="p-3.5 font-semibold">Fraction → Percentage</td><td class="p-3.5 text-slate-600">Make the denominator 100 (or multiply by 100%).</td><td class="p-3.5 font-mono text-xs">7/20 = 35/100 = 35%</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Fraction → Decimal</td><td class="p-3.5 text-slate-600">Make the denominator 10 or 100, then divide.</td><td class="p-3.5 font-mono text-xs">8/25 = 32/100 = 0.32</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Percentage / Decimal → Simplest Fraction</td><td class="p-3.5 text-slate-600">Write over 100, then divide numerator &amp; denominator by HCF.</td><td class="p-3.5 font-mono text-xs">65% = 65/100 = 13/20<br/>0.45 = 45/100 = 9/20</td></tr>
+                  <tr><td class="p-3.5 font-semibold">Mental 15% Trick</td><td class="p-3.5 text-slate-600">Split 15% into 10% (divide by 10) + 5% (half of 10%).</td><td class="p-3.5 font-mono text-xs">15% of $320.40 = $32.04 + $16.02 = $48.06</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'ratio',
+        badge: 'Topic 6',
+        title: 'Ratio & Proportion',
+        shortTitle: 'Ratio & Proportion',
+        summary: 'Equivalent ratios, unitary method for scaling recipes, and constant-part ratio problems.',
+        html: `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Topic 6</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Ratio &amp; Proportion</h2>
+              <p class="text-slate-600 text-sm mt-1">Compare quantities in the same units, scale recipes with the unitary method, and solve constant-part ratio problems.</p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-1.5">
+                <h3 class="font-bold text-slate-900 text-sm">1. Equivalent Ratios</h3>
+                <p class="text-xs sm:text-sm text-slate-600">Multiply or divide both parts of a ratio by the exact same number. Example: <code>18 : 12 = ___ : 60</code> → Since <code>12 × 5 = 60</code>, multiply <code>18 × 5 = 90</code> → <strong>90 : 60</strong>.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-1.5">
+                <h3 class="font-bold text-slate-900 text-sm">2. Recipe Scaling (Unitary Method)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">Find the amount for <strong>1 serving</strong> first, then multiply. Example: 4 servings need 300 g → 1 serving = <code>300 ÷ 4 = 75 g</code> → 10 servings = <code>75 × 10 = 750 g</code>.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-1.5">
+                <h3 class="font-bold text-slate-900 text-sm">3. One Quantity Unchanged (Constant-Part Ratio)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">When only one person gains or loses items, make the ratio units of the person whose amount <strong>did not change</strong> equal in both ratios, then find the value of 1 unit from the difference!</p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. INLINE SVG DIAGRAMS FOR ALL 19 VISUAL QUESTIONS
+    // =========================================================================
+    const QUESTION_SVGS = {
+      sc1: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 300 175" class="w-full max-w-[280px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <polygon points="45,140 255,140 165,32" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <path d="M 73 140 A 28 28 0 0 0 64 119" fill="none" stroke="#16A34A" stroke-width="2"/>
+            <text x="76" y="131" font-size="12" font-weight="bold" fill="#15803D">64°</text>
+            <path d="M 227 140 A 28 28 0 0 1 236 120" fill="none" stroke="#16A34A" stroke-width="2"/>
+            <text x="200" y="131" font-size="12" font-weight="bold" fill="#15803D">48°</text>
+            <path d="M 149 52 A 26 26 0 0 0 182 52" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+            <text x="165" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#DC2626">?</text>
+          </svg>
+        </div>
+      `,
+      sc5: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 300 175" class="w-full max-w-[280px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <polygon points="65,30 65,140 235,140" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <polyline points="65,124 81,124 81,140" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+            <text x="38" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">9 cm</text>
+            <text x="150" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">14 cm</text>
+          </svg>
+        </div>
+      `,
+      sc6: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 260 175" class="w-full max-w-[240px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- Top face -->
+            <polygon points="55,55 95,25 195,25 155,55" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <!-- Right face -->
+            <polygon points="155,55 195,25 195,125 155,155" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+            <!-- Front square face -->
+            <rect x="55" y="55" width="100" height="100" fill="#F0FDF4" stroke="#0F172A" stroke-width="2"/>
+            <text x="105" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803D">Area =</text>
+            <text x="105" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803D">25 cm²</text>
+          </svg>
+        </div>
+      `,
+      q1: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 500 135" class="w-full max-w-[480px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- 178 deg -->
+            <g transform="translate(52, 72)">
+              <line x1="0" y1="0" x2="36" y2="0" stroke="#0F172A" stroke-width="1.8"/>
+              <line x1="0" y1="0" x2="-35" y2="-3" stroke="#0F172A" stroke-width="1.8"/>
+              <path d="M 16 0 A 16 16 0 0 0 -16 -1" fill="none" stroke="#64748B" stroke-width="1.8"/>
+              <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">178°</text>
+            </g>
+            <!-- 215 deg (reflex outer arc) -->
+            <g transform="translate(152, 72)">
+              <line x1="0" y1="0" x2="35" y2="0" stroke="#0F172A" stroke-width="1.8"/>
+              <line x1="0" y1="0" x2="-28" y2="20" stroke="#0F172A" stroke-width="1.8"/>
+              <path d="M 15 0 A 15 15 0 1 0 -12 9" fill="none" stroke="#DC2626" stroke-width="2"/>
+              <text x="0" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">215°</text>
+            </g>
+            <!-- 89 deg -->
+            <g transform="translate(245, 72)">
+              <line x1="0" y1="0" x2="35" y2="0" stroke="#0F172A" stroke-width="1.8"/>
+              <line x1="0" y1="0" x2="2" y2="-35" stroke="#0F172A" stroke-width="1.8"/>
+              <path d="M 15 0 A 15 15 0 0 0 1 -15" fill="none" stroke="#64748B" stroke-width="1.8"/>
+              <text x="12" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">89°</text>
+            </g>
+            <!-- 304 deg (reflex outer arc) -->
+            <g transform="translate(345, 72)">
+              <line x1="0" y1="0" x2="35" y2="0" stroke="#0F172A" stroke-width="1.8"/>
+              <line x1="0" y1="0" x2="20" y2="29" stroke="#0F172A" stroke-width="1.8"/>
+              <path d="M 15 0 A 15 15 0 1 0 8 12" fill="none" stroke="#DC2626" stroke-width="2"/>
+              <text x="5" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">304°</text>
+            </g>
+            <!-- 180 deg -->
+            <g transform="translate(445, 72)">
+              <line x1="-35" y1="0" x2="35" y2="0" stroke="#0F172A" stroke-width="1.8"/>
+              <circle cx="0" cy="0" r="2.5" fill="#0F172A"/>
+              <path d="M 16 0 A 16 16 0 0 0 -16 0" fill="none" stroke="#64748B" stroke-width="1.8"/>
+              <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">180°</text>
+            </g>
+          </svg>
+        </div>
+      `,
+      q2: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 460 165" class="w-full max-w-[440px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- (a) Triangle with 62, 49, a -->
+            <g>
+              <text x="18" y="22" font-size="12" font-weight="bold" fill="#0F172A">(a)</text>
+              <polygon points="30,135 200,135 125,35" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+              <text x="64" y="126" font-size="11" font-weight="bold" fill="#15803D">62°</text>
+              <text x="155" y="126" font-size="11" font-weight="bold" fill="#15803D">49°</text>
+              <text x="125" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#DC2626">a°</text>
+            </g>
+            <!-- (b) Right triangle ABC -->
+            <g transform="translate(230, 0)">
+              <text x="10" y="22" font-size="12" font-weight="bold" fill="#0F172A">(b)</text>
+              <polygon points="45,35 45,135 195,135" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+              <polyline points="45,121 59,121 59,135" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+              <text x="33" y="32" font-size="11" font-weight="bold" fill="#0F172A">A</text>
+              <text x="33" y="146" font-size="11" font-weight="bold" fill="#0F172A">B</text>
+              <text x="200" y="146" font-size="11" font-weight="bold" fill="#0F172A">C</text>
+              <text x="53" y="68" font-size="11" font-weight="bold" fill="#15803D">37°</text>
+              <text x="64" y="128" font-size="10" font-weight="bold" fill="#0F172A">90°</text>
+              <text x="160" y="128" font-size="12" font-weight="bold" fill="#DC2626">c°</text>
+            </g>
+          </svg>
+        </div>
+      `,
+      q3: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 460 165" class="w-full max-w-[440px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- (a) Angles at a point: 145, 118, x -->
+            <g>
+              <text x="16" y="22" font-size="12" font-weight="bold" fill="#0F172A">(a)</text>
+              <g transform="translate(115, 85)">
+                <line x1="0" y1="0" x2="65" y2="0" stroke="#0F172A" stroke-width="2"/>
+                <line x1="0" y1="0" x2="-53" y2="-37" stroke="#0F172A" stroke-width="2"/>
+                <line x1="0" y1="0" x2="-8" y2="64" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="0" cy="0" r="3" fill="#0F172A"/>
+                <text x="8" y="-22" font-size="11" font-weight="bold" fill="#15803D">145°</text>
+                <text x="-48" y="18" font-size="11" font-weight="bold" fill="#15803D">118°</text>
+                <text x="20" y="28" font-size="12" font-weight="bold" fill="#DC2626">x°</text>
+              </g>
+            </g>
+            <!-- (b) Straight line: 67 and c -->
+            <g transform="translate(230, 0)">
+              <text x="10" y="22" font-size="12" font-weight="bold" fill="#0F172A">(b)</text>
+              <g transform="translate(115, 115)">
+                <line x1="-90" y1="0" x2="90" y2="0" stroke="#0F172A" stroke-width="2"/>
+                <line x1="0" y1="0" x2="32" y2="-70" stroke="#0F172A" stroke-width="2"/>
+                <path d="M 24 0 A 24 24 0 0 0 10 -22" fill="none" stroke="#16A34A" stroke-width="1.8"/>
+                <path d="M 10 -22 A 24 24 0 0 0 -24 0" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+                <text x="34" y="-12" font-size="11" font-weight="bold" fill="#15803D">67°</text>
+                <text x="-38" y="-16" font-size="12" font-weight="bold" fill="#DC2626">c°</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      `,
+      q6: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 360 265" class="w-full max-w-[340px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- x: -4 to 8 (12 cols * 25px = 300px, x=30..330, origin x=130) -->
+            <!-- y: -1 to 7 (8 rows * 26px = 208px, y=22..230, origin y=204) -->
+            <g stroke="#E2E8F0" stroke-width="1">
+              <line x1="30" y1="22" x2="30" y2="230"/><line x1="55" y1="22" x2="55" y2="230"/>
+              <line x1="80" y1="22" x2="80" y2="230"/><line x1="105" y1="22" x2="105" y2="230"/>
+              <line x1="155" y1="22" x2="155" y2="230"/><line x1="180" y1="22" x2="180" y2="230"/>
+              <line x1="205" y1="22" x2="205" y2="230"/><line x1="230" y1="22" x2="230" y2="230"/>
+              <line x1="255" y1="22" x2="255" y2="230"/><line x1="280" y1="22" x2="280" y2="230"/>
+              <line x1="305" y1="22" x2="305" y2="230"/><line x1="330" y1="22" x2="330" y2="230"/>
+              <line x1="30" y1="22" x2="330" y2="22"/><line x1="30" y1="48" x2="330" y2="48"/>
+              <line x1="30" y1="74" x2="330" y2="74"/><line x1="30" y1="100" x2="330" y2="100"/>
+              <line x1="30" y1="126" x2="330" y2="126"/><line x1="30" y1="152" x2="330" y2="152"/>
+              <line x1="30" y1="178" x2="330" y2="178"/><line x1="30" y1="230" x2="330" y2="230"/>
+            </g>
+            <!-- Axes -->
+            <line x1="22" y1="204" x2="340" y2="204" stroke="#0F172A" stroke-width="2"/>
+            <line x1="130" y1="12" x2="130" y2="238" stroke="#0F172A" stroke-width="2"/>
+            <text x="342" y="200" font-size="11" font-weight="bold" fill="#0F172A">x</text>
+            <text x="136" y="18" font-size="11" font-weight="bold" fill="#0F172A">y</text>
+            <!-- Axis Labels -->
+            <text x="119" y="216" font-size="9" fill="#64748B">0</text>
+            <text x="50" y="216" font-size="9" fill="#64748B">-3</text>
+            <text x="152" y="216" font-size="9" fill="#64748B">1</text>
+            <text x="277" y="216" font-size="9" fill="#64748B">6</text>
+            <text x="118" y="181" font-size="9" fill="#64748B">1</text>
+            <text x="118" y="155" font-size="9" fill="#64748B">2</text>
+            <text x="118" y="129" font-size="9" fill="#64748B">3</text>
+            <text x="118" y="77" font-size="9" fill="#64748B">5</text>
+            <!-- Point A(-3, 2.5) -> x=55, y=139 -->
+            <circle cx="55" cy="139" r="4.5" fill="#DC2626"/>
+            <text x="36" y="131" font-size="10" font-weight="bold" fill="#DC2626">A(-3, 2.5)</text>
+            <!-- Point E(6, 5) -> x=280, y=74 -->
+            <circle cx="280" cy="74" r="4.5" fill="#16A34A"/>
+            <text x="258" y="65" font-size="10" font-weight="bold" fill="#15803D">E(6, 5)</text>
+          </svg>
+        </div>
+      `,
+      q8: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 440 165" class="w-full max-w-[420px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- (a) Triangular Prism -->
+            <g>
+              <text x="16" y="22" font-size="12" font-weight="bold" fill="#0F172A">(a) Triangular Prism</text>
+              <polygon points="40,130 110,130 75,65" fill="#F0FDF4" stroke="#0F172A" stroke-width="2"/>
+              <polygon points="75,65 155,45 190,110 110,130" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+              <line x1="40" y1="130" x2="120" y2="110" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="120" y1="110" x2="155" y2="45" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="120" y1="110" x2="190" y2="110" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+            </g>
+            <!-- (b) Square-Based Pyramid -->
+            <g transform="translate(225, 0)">
+              <text x="10" y="22" font-size="12" font-weight="bold" fill="#0F172A">(b) Square-Based Pyramid</text>
+              <polygon points="35,130 125,130 95,42" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+              <polygon points="125,130 165,105 95,42" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+              <line x1="35" y1="130" x2="75" y2="105" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="75" y1="105" x2="165" y2="105" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="75" y1="105" x2="95" y2="42" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+            </g>
+          </svg>
+        </div>
+      `,
+      q9: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 360 155" class="w-full max-w-[340px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <rect x="40" y="35" width="140" height="75" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <rect x="180" y="35" width="100" height="50" fill="#F0FDF4" stroke="#0F172A" stroke-width="2"/>
+            <line x1="180" y1="35" x2="180" y2="85" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <text x="110" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">7 cm</text>
+            <text x="230" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">5 cm</text>
+            <text x="20" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">3 cm</text>
+            <text x="304" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">2 cm</text>
+            <text x="148" y="65" text-anchor="middle" font-size="10" font-weight="bold" fill="#DC2626">2 cm shared</text>
+            <text x="160" y="135" text-anchor="middle" font-size="11" fill="#64748B">Joined edge-to-edge without overlapping</text>
+          </svg>
+        </div>
+      `,
+      q12: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- (i) Trapezium -->
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block mb-1">(i)</span>
+              <svg viewBox="0 0 110 75" class="w-full h-16 mx-auto">
+                <polygon points="32,18 78,18 96,58 14,58" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+                <polyline points="52,14 58,18 52,22" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+                <polyline points="52,54 58,58 52,62" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+              </svg>
+              <span class="text-[10px] text-slate-500">1 pair parallel</span>
+            </div>
+            <!-- (ii) Rectangle -->
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-70 block mb-1">(ii)</span>
+              <svg viewBox="0 0 110 75" class="w-full h-16 mx-auto">
+                <rect x="18" y="18" width="74" height="40" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.8"/>
+                <polyline points="18,26 26,26 26,18" fill="none" stroke="#0F172A" stroke-width="1.3"/>
+                <polyline points="84,18 84,26 92,26" fill="none" stroke="#0F172A" stroke-width="1.3"/>
+                <line x1="55" y1="10" x2="55" y2="66" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <line x1="10" y1="38" x2="100" y2="38" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+              </svg>
+              <span class="text-[10px] text-slate-500">4 right ∠, 2 sym</span>
+            </div>
+            <!-- (iii) Parallelogram -->
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block mb-1">(iii)</span>
+              <svg viewBox="0 0 110 75" class="w-full h-16 mx-auto">
+                <polygon points="30,18 94,18 80,58 16,58" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+                <polyline points="59,14 65,18 59,22" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+                <polyline points="45,54 51,58 45,62" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+              </svg>
+              <span class="text-[10px] text-slate-500">0 lines symmetry</span>
+            </div>
+            <!-- (iv) Rhombus -->
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block mb-1">(iv)</span>
+              <svg viewBox="0 0 110 75" class="w-full h-16 mx-auto">
+                <polygon points="55,10 92,38 55,66 18,38" fill="#FEF2F2" stroke="#0F172A" stroke-width="1.8"/>
+                <line x1="55" y1="5" x2="55" y2="71" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <line x1="12" y1="38" x2="98" y2="38" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+              </svg>
+              <span class="text-[10px] text-slate-500">4 equal sides, 2 sym</span>
+            </div>
+          </div>
+        </div>
+      `,
+      q14: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 460 165" class="w-full max-w-[440px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <!-- (a) 315 deg reflex angle -->
+            <g>
+              <text x="16" y="22" font-size="12" font-weight="bold" fill="#0F172A">(a) Reflex Angle 315°</text>
+              <g transform="translate(105, 88)">
+                <line x1="0" y1="0" x2="75" y2="0" stroke="#0F172A" stroke-width="2"/>
+                <line x1="0" y1="0" x2="53" y2="53" stroke="#0F172A" stroke-width="2"/>
+                <path d="M 28 0 A 28 28 0 0 1 20 20" fill="none" stroke="#16A34A" stroke-width="1.8"/>
+                <text x="34" y="16" font-size="10" font-weight="bold" fill="#15803D">45°</text>
+                <path d="M 22 0 A 22 22 0 1 0 15 15" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+                <text x="-55" y="-12" font-size="11" font-weight="bold" fill="#DC2626">315°</text>
+              </g>
+            </g>
+            <!-- (b) Scalene Triangle -->
+            <g transform="translate(230, 0)">
+              <text x="10" y="22" font-size="12" font-weight="bold" fill="#0F172A">(b) Scalene Triangle</text>
+              <polygon points="25,135 205,135 80,45" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+              <!-- 1 tick on left side -->
+              <line x1="48" y1="86" x2="58" y2="93" stroke="#DC2626" stroke-width="1.8"/>
+              <!-- 2 ticks on bottom side -->
+              <line x1="112" y1="130" x2="112" y2="140" stroke="#DC2626" stroke-width="1.8"/>
+              <line x1="118" y1="130" x2="118" y2="140" stroke="#DC2626" stroke-width="1.8"/>
+              <!-- 3 ticks on right side -->
+              <line x1="138" y1="83" x2="132" y2="91" stroke="#DC2626" stroke-width="1.8"/>
+              <line x1="143" y1="87" x2="137" y2="95" stroke="#DC2626" stroke-width="1.8"/>
+              <line x1="148" y1="91" x2="142" y2="99" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="115" y="155" text-anchor="middle" font-size="10" fill="#64748B">3 unequal sides &amp; angles</text>
+            </g>
+          </svg>
+        </div>
+      `,
+      q15: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Net 1: 4 triangles -->
+            <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block">Net 1</span>
+              <svg viewBox="0 0 110 85" class="w-full h-16 mx-auto">
+                <polygon points="55,10 35,44 75,44" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="35,44 75,44 55,78" fill="#DCFCE7" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="35,44 15,78 55,78" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="75,44 55,78 95,78" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <!-- Net 2: 6 rectangles -->
+            <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block">Net 2</span>
+              <svg viewBox="0 0 110 85" class="w-full h-16 mx-auto">
+                <rect x="42" y="8" width="26" height="16" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="16" y="24" width="26" height="26" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="42" y="24" width="26" height="26" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="68" y="24" width="26" height="26" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="42" y="50" width="26" height="16" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="42" y="66" width="26" height="14" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <!-- Net 3: 3 rectangles + 2 triangles -->
+            <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block">Net 3</span>
+              <svg viewBox="0 0 110 85" class="w-full h-16 mx-auto">
+                <rect x="25" y="26" width="20" height="34" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="45" y="26" width="20" height="34" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <rect x="65" y="26" width="20" height="34" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="45,26 65,26 55,9" fill="#DCFCE7" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="45,60 65,60 55,77" fill="#DCFCE7" stroke="#0F172A" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <!-- Net 4: 1 square + 4 triangles -->
+            <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-crimson-700 block">Net 4</span>
+              <svg viewBox="0 0 110 85" class="w-full h-16 mx-auto">
+                <rect x="41" y="29" width="28" height="28" fill="#FEF2F2" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="41,29 69,29 55,8" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="41,57 69,57 55,78" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="41,29 41,57 20,43" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="69,29 69,57 90,43" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Part (b) 4 x 2 x 3 Isometric Cuboid -->
+          <div class="flex flex-col items-center">
+            <span class="text-[11px] font-bold text-slate-600 mb-1">Part (b): Isometric Cuboid (4 × 2 × 3 units)</span>
+            <svg viewBox="0 0 320 195" class="w-full max-w-[290px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+              <polygon points="150,86 30,26 90,-4 210,56" fill="#F0FDF4" stroke="#0F172A" stroke-width="1.8"/>
+              <polygon points="30,26 150,86 150,170 30,110" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+              <polygon points="150,86 210,56 210,140 150,170" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/>
+              <line x1="60" y1="41" x2="60" y2="125" stroke="#475569" stroke-width="1.2"/>
+              <line x1="90" y1="56" x2="90" y2="140" stroke="#475569" stroke-width="1.2"/>
+              <line x1="120" y1="71" x2="120" y2="155" stroke="#475569" stroke-width="1.2"/>
+              <line x1="60" y1="41" x2="120" y2="11" stroke="#475569" stroke-width="1.2"/>
+              <line x1="90" y1="56" x2="150" y2="26" stroke="#475569" stroke-width="1.2"/>
+              <line x1="120" y1="71" x2="180" y2="41" stroke="#475569" stroke-width="1.2"/>
+              <line x1="60" y1="11" x2="180" y2="71" stroke="#475569" stroke-width="1.2"/>
+              <line x1="180" y1="71" x2="180" y2="155" stroke="#475569" stroke-width="1.2"/>
+              <polyline points="30,54 150,114 210,84" fill="none" stroke="#475569" stroke-width="1.2"/>
+              <polyline points="30,82 150,142 210,112" fill="none" stroke="#475569" stroke-width="1.2"/>
+              <text x="68" y="160" font-size="11" font-weight="bold" fill="#DC2626">4 units</text>
+              <text x="190" y="168" font-size="11" font-weight="bold" fill="#16A34A">2 units</text>
+              <text x="222" y="104" font-size="11" font-weight="bold" fill="#0F172A">3 units</text>
+            </svg>
+          </div>
+        </div>
+      `,
+      q18: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 260 175" class="w-full max-w-[240px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <polygon points="55,55 95,25 195,25 155,55" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <polygon points="155,55 195,25 195,125 155,155" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+            <rect x="55" y="55" width="100" height="100" fill="#FEF2F2" stroke="#0F172A" stroke-width="2"/>
+            <text x="105" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#B91C1C">Area =</text>
+            <text x="105" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#B91C1C">24 cm²</text>
+          </svg>
+        </div>
+      `,
+      q20: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 320 120" class="w-full max-w-[300px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <rect x="35" y="28" width="125" height="62" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <rect x="160" y="28" width="125" height="62" fill="#F0FDF4" stroke="#0F172A" stroke-width="2"/>
+            <line x1="160" y1="28" x2="160" y2="90" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <text x="97" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">Rectangle 1</text>
+            <text x="222" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803D">Rectangle 2</text>
+            <text x="160" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#DC2626">Shared interior edge (hidden)</text>
+          </svg>
+        </div>
+      `,
+      q22: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 280 165" class="w-full max-w-[260px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <rect x="85" y="25" width="110" height="110" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <line x1="140" y1="15" x2="140" y2="145" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,4"/>
+            <text x="112" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">Half 1</text>
+            <text x="168" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">Half 2</text>
+            <text x="140" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803D">Original Square Area = 81 cm²</text>
+          </svg>
+        </div>
+      `,
+      q23: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 300 175" class="w-full max-w-[280px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <polygon points="60,30 60,140 220,140" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <polyline points="60,124 76,124 76,140" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+            <text x="34" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">9 cm</text>
+            <text x="140" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">12 cm</text>
+            <text x="155" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#DC2626">15 cm</text>
+          </svg>
+        </div>
+      `,
+      q28: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 360 175" class="w-full max-w-[340px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <rect x="45" y="65" width="160" height="70" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <rect x="205" y="30" width="60" height="105" fill="#F0FDF4" stroke="#0F172A" stroke-width="2"/>
+            <line x1="205" y1="65" x2="205" y2="135" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <text x="125" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Rect A</text>
+            <text x="235" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803D">Rect B</text>
+            <text x="125" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">10 m</text>
+            <text x="24" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">4 m</text>
+            <text x="235" y="21" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">3 m</text>
+            <text x="288" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">6 m</text>
+            <text x="155" y="155" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">10 m + 3 m = 13 m bottom</text>
+          </svg>
+        </div>
+      `,
+      q29: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 320 330" class="w-full max-w-[300px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <g stroke="#E2E8F0" stroke-width="1">
+              <line x1="32" y1="20" x2="32" y2="300"/><line x1="64" y1="20" x2="64" y2="300"/>
+              <line x1="128" y1="20" x2="128" y2="300"/><line x1="160" y1="20" x2="160" y2="300"/>
+              <line x1="192" y1="20" x2="192" y2="300"/><line x1="224" y1="20" x2="224" y2="300"/>
+              <line x1="256" y1="20" x2="256" y2="300"/><line x1="288" y1="20" x2="288" y2="300"/>
+              <line x1="32" y1="20" x2="288" y2="20"/><line x1="32" y1="48" x2="288" y2="48"/>
+              <line x1="32" y1="76" x2="288" y2="76"/><line x1="32" y1="104" x2="288" y2="104"/>
+              <line x1="32" y1="132" x2="288" y2="132"/><line x1="32" y1="188" x2="288" y2="188"/>
+              <line x1="32" y1="216" x2="288" y2="216"/><line x1="32" y1="244" x2="288" y2="244"/>
+              <line x1="32" y1="272" x2="288" y2="272"/><line x1="32" y1="300" x2="288" y2="300"/>
+            </g>
+            <line x1="24" y1="160" x2="298" y2="160" stroke="#0F172A" stroke-width="2"/>
+            <line x1="96" y1="12" x2="96" y2="308" stroke="#0F172A" stroke-width="2"/>
+            <line x1="28" y1="188" x2="292" y2="188" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="236" y="201" fill="#DC2626" font-size="10" font-weight="bold">y = -1</text>
+            <text x="294" y="154" font-size="11" font-weight="bold" fill="#0F172A">x</text>
+            <text x="102" y="18" font-size="11" font-weight="bold" fill="#0F172A">y</text>
+            <text x="85" y="172" font-size="9" fill="#64748B">0</text>
+            <text x="125" y="172" font-size="9" fill="#64748B">1</text>
+            <text x="157" y="172" font-size="9" fill="#64748B">2</text>
+            <text x="189" y="172" font-size="9" fill="#64748B">3</text>
+            <text x="221" y="172" font-size="9" fill="#64748B">4</text>
+            <text x="253" y="172" font-size="9" fill="#64748B">5</text>
+            <text x="83" y="135" font-size="9" fill="#64748B">1</text>
+            <text x="83" y="51" font-size="9" fill="#64748B">4</text>
+            <text x="79" y="191" font-size="9" fill="#64748B">-1</text>
+            <text x="79" y="247" font-size="9" fill="#64748B">-3</text>
+            <polygon points="160,132 256,132 160,48" fill="#DCFCE7" fill-opacity="0.85" stroke="#16A34A" stroke-width="2"/>
+            <text x="185" y="114" font-size="13" font-weight="bold" fill="#15803D">T</text>
+            <circle cx="160" cy="132" r="3.5" fill="#0F172A"/><text x="163" y="144" font-size="9" font-weight="bold">(2, 1)</text>
+            <circle cx="256" cy="132" r="3.5" fill="#0F172A"/><text x="252" y="125" font-size="9" font-weight="bold">(5, 1)</text>
+            <circle cx="160" cy="48" r="3.5" fill="#0F172A"/><text x="164" y="44" font-size="9" font-weight="bold">(2, 4)</text>
+          </svg>
+        </div>
+      `,
+      q30: `
+        <div class="my-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 360 175" class="w-full max-w-[340px] h-auto bg-white rounded-xl border border-slate-200 p-2">
+            <polygon points="160,40 310,40 265,135 115,135" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+            <line x1="115" y1="135" x2="30" y2="135" stroke="#0F172A" stroke-width="2"/>
+            <line x1="310" y1="40" x2="30" y2="135" stroke="#DC2626" stroke-width="1.8"/>
+            <text x="155" y="30" font-size="12" font-weight="bold" fill="#0F172A">D</text>
+            <text x="315" y="35" font-size="12" font-weight="bold" fill="#0F172A">E</text>
+            <text x="270" y="150" font-size="12" font-weight="bold" fill="#0F172A">G</text>
+            <text x="110" y="152" font-size="12" font-weight="bold" fill="#0F172A">F</text>
+            <text x="18" y="140" font-size="12" font-weight="bold" fill="#0F172A">H</text>
+            <text x="124" y="96" font-size="12" font-weight="bold" fill="#DC2626">J</text>
+            <text x="232" y="126" font-size="11" font-weight="bold" fill="#16A34A">124°</text>
+            <text x="148" y="84" font-size="11" font-weight="bold" fill="#DC2626">139°</text>
+          </svg>
+        </div>
+      `
+    };
+
+    // =========================================================================
+    // 3. ALL 38 ORIGINAL QUESTIONS + INDIVIDUAL EXPLANATIONS (PEMBAHASAN)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- 8 SELF-CHECK PRACTICE QUIZ QUESTIONS (FROM REVIEWER) ---
+      {
+        id: 'sc1',
+        code: 'Reviewer Q1',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Angles & Geometric Reasoning',
+        marks: 1,
+        prompt: 'A triangle has angles 64° and 48°. Calculate the third interior angle.',
+        svg: QUESTION_SVGS.sc1,
+        inputs: [{ id: 'a', label: 'Third interior angle', unit: '°', placeholder: 'e.g. 68' }],
+        type: 'numeric',
+        answers: { a: [68] },
+        hint: {
+          title: 'Angles in a Triangle',
+          rule: 'a + b + c = 180°',
+          clue: 'The three interior angles of any triangle always add up to 180°. Add the two given angles (64° + 48°), then subtract that sum from 180°.'
+        },
+        explanation: {
+          concept: 'Interior Angles in a Triangle (Sum = 180°)',
+          guide: '1. Recall that the three interior angles inside any triangle always add up to 180°.<br/>2. Add the two known angles shown in the triangle diagram: 64° + 48°.<br/>3. Subtract that total from 180° to find the missing angle.',
+          steps: '1. Known angles sum = 64° + 48° = 112°.<br/>2. Third interior angle = 180° − 112° = <strong>68°</strong>.',
+          finalAnswer: '68°'
+        }
+      },
+      {
+        id: 'sc2',
+        code: 'Reviewer Q2',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 1,
+        prompt: 'Convert 68% into a fraction in its simplest form.',
+        inputs: [{ id: 'a', label: 'Simplest fraction', placeholder: 'e.g. 17/25' }],
+        type: 'fraction',
+        answers: { a: ['17/25'] },
+        hint: {
+          title: 'Percentage to Simplest Fraction',
+          rule: 'Percentage = Number / 100, then divide by HCF',
+          clue: 'Write 68% as 68/100 first. Both 68 and 100 are divisible by 4. Divide top and bottom by 4 to reach simplest form.'
+        },
+        explanation: {
+          concept: 'Converting Percentage to Simplest Fraction',
+          guide: '1. "Percent" means out of 100, so write 68% as a fraction over 100.<br/>2. Find the Highest Common Factor (HCF) of 68 and 100 (which is 4).<br/>3. Divide both numerator and denominator by 4.',
+          steps: '1. 68% = 68/100.<br/>2. Divide numerator and denominator by 4: (68 ÷ 4) / (100 ÷ 4) = <strong>17/25</strong>.',
+          finalAnswer: '17/25'
+        }
+      },
+      {
+        id: 'sc3',
+        code: 'Reviewer Q3',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 1,
+        prompt: 'Convert 43/8 into a mixed number.',
+        inputs: [{ id: 'a', label: 'Mixed number', placeholder: 'e.g. 5 3/8' }],
+        type: 'fraction',
+        answers: { a: ['5 3/8', '53/8'] },
+        hint: {
+          title: 'Improper Fraction to Mixed Number',
+          rule: 'Quotient = Whole Number, Remainder = New Numerator',
+          clue: 'Divide 43 by 8 without a calculator: 8 × 5 = 40, leaving a remainder of 3. Keep the denominator 8.'
+        },
+        explanation: {
+          concept: 'Converting Improper Fraction to Mixed Number',
+          guide: '1. Divide the numerator (43) by the denominator (8).<br/>2. The whole-number quotient becomes the whole number part.<br/>3. The remainder becomes the new numerator over the original denominator 8.',
+          steps: '1. 43 ÷ 8 = 5 with a remainder of 3 (since 8 × 5 = 40, and 43 − 40 = 3).<br/>2. Mixed number = <strong>5 3/8</strong>.',
+          finalAnswer: '5 3/8'
+        }
+      },
+      {
+        id: 'sc4',
+        code: 'Reviewer Q4',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Ratio & Proportion',
+        marks: 1,
+        prompt: 'A recipe for 6 pancakes uses 240 g of flour. How much flour is needed for 15 pancakes?',
+        inputs: [{ id: 'a', label: 'Flour needed', unit: 'g', placeholder: 'e.g. 600' }],
+        type: 'numeric',
+        answers: { a: [600] },
+        hint: {
+          title: 'Unitary Method for Recipe Scaling',
+          rule: 'Find 1 pancake first → multiply by 15',
+          clue: 'Divide 240 g by 6 to find the flour needed for 1 pancake. Then multiply that result by 15.'
+        },
+        explanation: {
+          concept: 'Direct Proportion (Unitary Method)',
+          guide: '1. Find the amount of flour needed for 1 pancake by dividing 240 g by 6.<br/>2. Multiply the flour per pancake by 15 to scale up the recipe.',
+          steps: '1. Flour for 1 pancake = 240 g ÷ 6 = 40 g.<br/>2. Flour for 15 pancakes = 40 g × 15 = <strong>600 g</strong>.',
+          finalAnswer: '600 g'
+        }
+      },
+      {
+        id: 'sc5',
+        code: 'Reviewer Q5',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 1,
+        prompt: 'A right-angled triangle has perpendicular sides of 9 cm and 14 cm. Find its area.',
+        svg: QUESTION_SVGS.sc5,
+        inputs: [{ id: 'a', label: 'Area', unit: 'cm²', placeholder: 'e.g. 63' }],
+        type: 'numeric',
+        answers: { a: [63] },
+        hint: {
+          title: 'Area of a Right-Angled Triangle',
+          rule: 'Area = (base × height) ÷ 2',
+          clue: 'The two perpendicular sides are the base and vertical height (9 cm and 14 cm). Multiply them together and divide by 2.'
+        },
+        explanation: {
+          concept: 'Area of a Right-Angled Triangle: A = (base × height) ÷ 2',
+          guide: '1. In a right-angled triangle, the two perpendicular sides meeting at the 90° corner serve as the base (14 cm) and height (9 cm).<br/>2. Multiply base × height, then divide by 2.',
+          steps: '1. Area = (14 cm × 9 cm) ÷ 2.<br/>2. 126 ÷ 2 = <strong>63 cm²</strong>.',
+          finalAnswer: '63 cm²'
+        }
+      },
+      {
+        id: 'sc6',
+        code: 'Reviewer Q6',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 1,
+        prompt: 'The area of one face of a cube is 25 cm². What is the total surface area of the cube?',
+        svg: QUESTION_SVGS.sc6,
+        inputs: [{ id: 'a', label: 'Total surface area', unit: 'cm²', placeholder: 'e.g. 150' }],
+        type: 'numeric',
+        answers: { a: [150] },
+        hint: {
+          title: 'Total Surface Area (TSA) of a Cube',
+          rule: 'TSA = 6 × (area of 1 square face)',
+          clue: 'A cube has 6 identical square faces. Multiply the area of one face (25 cm²) by 6.'
+        },
+        explanation: {
+          concept: 'Total Surface Area of a Cube: TSA = 6 × (area of 1 face)',
+          guide: '1. A cube is made of 6 identical square faces.<br/>2. Multiply the given area of one face (25 cm²) by 6.',
+          steps: '1. TSA = 6 × 25 cm² = <strong>150 cm²</strong>.',
+          finalAnswer: '150 cm²'
+        }
+      },
+      {
+        id: 'sc7',
+        code: 'Reviewer Q7',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 1,
+        prompt: 'In a box of 300 marbles, 40% are blue, 25% are red, and the rest are green. How many green marbles are there?',
+        inputs: [{ id: 'a', label: 'Green marbles', unit: 'marbles', placeholder: 'e.g. 105' }],
+        type: 'numeric',
+        answers: { a: [105] },
+        hint: {
+          title: 'Percentage of a Quantity',
+          rule: 'Total percentage = 100%',
+          clue: 'First find the percentage of green marbles: 100% − (40% + 25%) = 35%. Then find 35% of 300 (hint: 35 per 100 × 3).'
+        },
+        explanation: {
+          concept: 'Finding the Remaining Percentage of a Total Quantity',
+          guide: '1. Subtract the blue (40%) and red (25%) percentages from 100% to get the green percentage.<br/>2. Calculate that percentage of 300 marbles.',
+          steps: '1. Green % = 100% − (40% + 25%) = 100% − 65% = 35%.<br/>2. Number of green marbles = 35% × 300 = (35/100) × 300 = 35 × 3 = <strong>105</strong> marbles.',
+          finalAnswer: '105 marbles'
+        }
+      },
+      {
+        id: 'sc8',
+        code: 'Reviewer Q8',
+        section: 'Self-Check Practice Quiz',
+        topic: 'Ratio & Proportion',
+        marks: 1,
+        prompt: 'Ali and Ben share marbles in the ratio 2 : 5. Ben receives 60 more marbles, making the new ratio 4 : 13. How many marbles does Ali have?',
+        inputs: [{ id: 'a', label: "Ali's marbles", unit: 'marbles', placeholder: 'e.g. 80' }],
+        type: 'numeric',
+        answers: { a: [80] },
+        hint: {
+          title: 'One Quantity Unchanged (Constant-Part Ratio)',
+          rule: 'Keep Ali’s ratio units equal in both ratios',
+          clue: 'Ali’s marbles did not change! Multiply the initial ratio 2 : 5 by 2 so Ali has 4 units in both ratios: 4 : 10 changes to 4 : 13. Ben gained 13 − 10 = 3 units = 60 marbles.'
+        },
+        explanation: {
+          concept: 'Constant-Part Ratio (One Quantity Unchanged)',
+          guide: '1. Ali’s number of marbles did not change, so make Ali’s ratio units equal in both ratios.<br/>2. Find how many units Ben gained and equate it to 60 marbles to find the value of 1 unit.<br/>3. Multiply Ali’s units by the value of 1 unit.',
+          steps: '1. Equivalent initial ratio: 2 : 5 = 4 : 10 (now Ali has 4 units in both 4 : 10 and 4 : 13).<br/>2. Ben’s increase = 13 units − 10 units = 3 units.<br/>3. 3 units = 60 → 1 unit = 60 ÷ 3 = 20 marbles.<br/>4. Ali’s marbles = 4 units × 20 = <strong>80</strong> marbles.',
+          finalAnswer: '80 marbles'
+        }
+      },
+
+      // --- 30 FINAL EXAMINATION PRACTICE QUESTIONS (SECTION A & SECTION B) ---
+      {
+        id: 'q1',
+        code: 'Exam Q1',
+        section: 'Section A: Core Concepts',
+        topic: 'Angles & Geometric Reasoning',
+        marks: 1,
+        prompt: 'Look at the five angle measurements below. List the angles that are reflex angles:<br/><span class="inline-block mt-2 px-3 py-1.5 rounded-xl bg-slate-100 font-mono font-bold text-slate-900">178° &nbsp;&nbsp; 215° &nbsp;&nbsp; 89° &nbsp;&nbsp; 304° &nbsp;&nbsp; 180°</span>',
+        svg: QUESTION_SVGS.q1,
+        inputs: [{ id: 'a', label: 'Reflex angles (separate with comma)', placeholder: 'e.g. 215, 304' }],
+        type: 'list_numbers',
+        answers: { a: ['215,304', '304,215'] },
+        hint: {
+          title: 'Classifying Reflex Angles',
+          rule: '180° < Reflex Angle < 360°',
+          clue: 'A reflex angle is strictly greater than a straight line (180°) and less than a full turn (360°). Note that 180° itself is a straight angle, not a reflex angle.'
+        },
+        explanation: {
+          concept: 'Angle Classification — Reflex Angles (Strictly between 180° and 360°)',
+          guide: '1. Check each angle diagram: acute (< 90°), obtuse (90°–180°), straight (= 180°), and reflex (between 180° and 360°).<br/>2. Select only the angles whose turn is larger than a straight line (180°) and smaller than a full turn (360°).',
+          steps: '• 89° is acute (< 90°).<br/>• 178° is obtuse (between 90° and 180°).<br/>• 180° is a straight angle (not reflex).<br/>• <strong>215°</strong> and <strong>304°</strong> are both strictly greater than 180° and less than 360°, so they are reflex angles.',
+          finalAnswer: '215° and 304°'
+        }
+      },
+      {
+        id: 'q2',
+        code: 'Exam Q2',
+        section: 'Section A: Core Concepts',
+        topic: 'Angles & Geometric Reasoning',
+        marks: 2,
+        prompt: 'Calculate the missing interior angle inside each triangle.<br/>(a) A triangle has two interior angles measuring 62° and 49°. Find the third angle <em>a</em>.<br/>(b) Triangle ABC has a right angle at ∠B = 90° and ∠A = 37°. Find ∠<em>c</em> at vertex C.',
+        svg: QUESTION_SVGS.q2,
+        inputs: [
+          { id: 'a', label: '(a) Angle a', unit: '°', placeholder: 'e.g. 69' },
+          { id: 'b', label: '(b) Angle c', unit: '°', placeholder: 'e.g. 53' }
+        ],
+        type: 'numeric',
+        answers: { a: [69], b: [53] },
+        hint: {
+          title: 'Interior Angles of a Triangle',
+          rule: 'Sum of interior angles in any triangle = 180°',
+          clue: 'For (a), subtract (62° + 49°) from 180°. For (b), a right angle is 90°, so subtract (90° + 37°) from 180°.'
+        },
+        explanation: {
+          concept: 'Interior Angles of a Triangle Sum to 180°',
+          guide: '1. In part (a), add the two given angles and subtract from 180°.<br/>2. In part (b), the square corner at B shows ∠B = 90°. Subtract (90° + 37°) from 180°.',
+          steps: '• (a) a = 180° − (62° + 49°) = 180° − 111° = <strong>69°</strong>.<br/>• (b) c = 180° − (90° + 37°) = 180° − 127° = <strong>53°</strong>.',
+          finalAnswer: '(a) 69° | (b) 53°'
+        }
+      },
+      {
+        id: 'q3',
+        code: 'Exam Q3',
+        section: 'Section A: Core Concepts',
+        topic: 'Angles & Geometric Reasoning',
+        marks: 2,
+        prompt: 'Calculate the value of each missing angle.<br/>(a) Three angles meet at a single point. Two of the angles measure 145° and 118°. Find the third angle <em>x</em>.<br/>(b) Two adjacent angles lie on a straight line. One angle measures 67°. Find the other angle <em>c</em>.',
+        svg: QUESTION_SVGS.q3,
+        inputs: [
+          { id: 'a', label: '(a) Angle x', unit: '°', placeholder: 'e.g. 97' },
+          { id: 'b', label: '(b) Angle c', unit: '°', placeholder: 'e.g. 113' }
+        ],
+        type: 'numeric',
+        answers: { a: [97], b: [113] },
+        hint: {
+          title: 'Angles at a Point & On a Straight Line',
+          rule: 'Point = 360° | Straight line = 180°',
+          clue: 'For (a), angles around a point form a full turn of 360°: subtract (145° + 118°) from 360°. For (b), adjacent angles on a straight line add up to 180°: calculate 180° − 67°.'
+        },
+        explanation: {
+          concept: 'Angles at a Point (360°) & Angles on a Straight Line (180°)',
+          guide: '1. In diagram (a), all angles meeting at a single point form a full turn of 360°.<br/>2. In diagram (b), adjacent angles along a straight line form a half turn of 180°.',
+          steps: '• (a) x = 360° − (145° + 118°) = 360° − 263° = <strong>97°</strong>.<br/>• (b) c = 180° − 67° = <strong>113°</strong>.',
+          finalAnswer: '(a) 97° | (b) 113°'
+        }
+      },
+      {
+        id: 'q4',
+        code: 'Exam Q4',
+        section: 'Section A: Core Concepts',
+        topic: 'Ratio & Proportion',
+        marks: 1,
+        prompt: 'Complete this equivalent ratio statement:<br/><span class="inline-block mt-2 font-mono font-bold text-base">15 : 20 is equivalent to ____ : 80</span>',
+        inputs: [{ id: 'a', label: 'Missing number', placeholder: 'e.g. 60' }],
+        type: 'numeric',
+        answers: { a: [60] },
+        hint: {
+          title: 'Equivalent Ratios',
+          rule: 'Multiply both parts of the ratio by the same number',
+          clue: 'Look at the second numbers: what do you multiply 20 by to get 80? Multiply 15 by that exact same factor.'
+        },
+        explanation: {
+          concept: 'Equivalent Ratios',
+          guide: '1. Find the scale factor connecting the second terms (20 and 80).<br/>2. Multiply the first term (15) by that same factor.',
+          steps: '1. 20 × 4 = 80 (scale factor is 4).<br/>2. Multiply 15 × 4 = <strong>60</strong>.',
+          finalAnswer: '60'
+        }
+      },
+      {
+        id: 'q5',
+        code: 'Exam Q5',
+        section: 'Section A: Core Concepts',
+        topic: 'Ratio & Proportion',
+        marks: 2,
+        prompt: 'A recipe for 6 servings requires 420 g of flour. Calculate how much flour is needed for 15 servings.',
+        inputs: [{ id: 'a', label: 'Flour needed', unit: 'g', placeholder: 'e.g. 1050' }],
+        type: 'numeric',
+        answers: { a: [1050] },
+        hint: {
+          title: 'Recipe Scaling (Unitary Method)',
+          rule: '1 serving = Total ÷ 6',
+          clue: 'Divide 420 g by 6 servings to find the flour for 1 serving (70 g). Then multiply by 15 servings.'
+        },
+        explanation: {
+          concept: 'Unitary Method for Direct Proportion',
+          guide: '1. Divide 420 g by 6 to find the amount of flour per 1 serving.<br/>2. Multiply the 1-serving amount by 15 servings.',
+          steps: '1. 1 serving = 420 g ÷ 6 = 70 g.<br/>2. 15 servings = 70 g × 15 = <strong>1,050 g</strong>.',
+          finalAnswer: '1,050 g'
+        }
+      },
+      {
+        id: 'q6',
+        code: 'Exam Q6',
+        section: 'Section A: Core Concepts',
+        topic: 'Coordinate Grids, Translation & Reflection',
+        marks: 2,
+        prompt: 'Use the rules of coordinates and translation to answer both parts.<br/>(a) Point A is located at (-3, 2.5). Write its new coordinates after moving 4 units right and 1.5 units down.<br/>(b) Point E(6, 5) is translated 5 units left and 3 units down. Write its new coordinates.',
+        svg: QUESTION_SVGS.q6,
+        inputs: [
+          { id: 'a', label: '(a) New coordinates of A', placeholder: 'e.g. (1, 1)' },
+          { id: 'b', label: '(b) New coordinates of E', placeholder: 'e.g. (1, 2)' }
+        ],
+        type: 'coords',
+        answers: { a: ['1,1'], b: ['1,2'] },
+        hint: {
+          title: 'Coordinate Translation Rules',
+          rule: 'Right (+x), Left (−x), Up (+y), Down (−y)',
+          clue: 'For (a), add 4 to x (-3 + 4) and subtract 1.5 from y (2.5 - 1.5). For (b), subtract 5 from x (6 - 5) and subtract 3 from y (5 - 3).'
+        },
+        explanation: {
+          concept: 'Coordinate Translation: Right (+x), Left (−x), Up (+y), Down (−y)',
+          guide: '1. In (x, y), horizontal shifts change the x-coordinate (right = +, left = −).<br/>2. Vertical shifts change the y-coordinate (up = +, down = −).',
+          steps: '• (a) Start at A(-3, 2.5): move 4 right → x = -3 + 4 = 1; move 1.5 down → y = 2.5 - 1.5 = 1 → <strong>(1, 1)</strong>.<br/>• (b) Start at E(6, 5): move 5 left → x = 6 - 5 = 1; move 3 down → y = 5 - 3 = 2 → <strong>(1, 2)</strong>.',
+          finalAnswer: '(a) (1, 1) | (b) (1, 2)'
+        }
+      },
+      {
+        id: 'q7',
+        code: 'Exam Q7',
+        section: 'Section A: Core Concepts',
+        topic: '2D Shapes, Quadrilaterals & Triangles',
+        marks: 2,
+        prompt: 'Write <strong>True</strong> if the statement is correct. Otherwise, write <strong>False</strong>.<br/>(i) A rhombus has four equal sides and four equal angles.<br/>(ii) All angles smaller than a right angle are acute angles.<br/>(iii) Every quadrilateral has four sides and four interior angles whose sum is 180°.',
+        inputs: [
+          { id: 'a', label: '(i) Statement 1', placeholder: 'True or False' },
+          { id: 'b', label: '(ii) Statement 2', placeholder: 'True or False' },
+          { id: 'c', label: '(iii) Statement 3', placeholder: 'True or False' }
+        ],
+        type: 'text',
+        answers: { a: ['false', 'f'], b: ['true', 't'], c: ['false', 'f'] },
+        hint: {
+          title: 'Quadrilateral & Angle Properties',
+          rule: 'Quadrilateral interior angle sum = 360°',
+          clue: 'Check carefully: Does a rhombus have 4 right angles, or only opposite angles equal? Also remember that triangles sum to 180°, while quadrilaterals sum to 360°.'
+        },
+        explanation: {
+          concept: 'Properties of Quadrilaterals & Angle Definitions',
+          guide: '1. Compare a rhombus with a square (a rhombus only has opposite angles equal).<br/>2. Check the definition of acute angles (between 0° and 90°).<br/>3. Recall that any 4-sided quadrilateral has interior angles summing to 360°.',
+          steps: '• (i) <strong>False</strong> — A rhombus has 4 equal sides, but only opposite angles are equal (4 equal 90° angles belongs to a square).<br/>• (ii) <strong>True</strong> — Any angle smaller than 90° (between 0° and 90°) is an acute angle.<br/>• (iii) <strong>False</strong> — The interior angles of every quadrilateral add up to 360°, not 180°.',
+          finalAnswer: 'False, True, False'
+        }
+      },
+      {
+        id: 'q8',
+        code: 'Exam Q8',
+        section: 'Section A: Core Concepts',
+        topic: '3D Shapes, Nets & Isometric Views',
+        marks: 2,
+        prompt: 'Complete each statement about 3D shapes.<br/>(a) A triangular prism has ____ faces, ____ edges, and ____ vertices.<br/>(b) A square-based pyramid has ____ faces, ____ edges, and ____ vertices.',
+        svg: QUESTION_SVGS.q8,
+        inputs: [
+          { id: 'a', label: '(a) Triangular prism (faces, edges, vertices)', placeholder: 'e.g. 5, 9, 6' },
+          { id: 'b', label: '(b) Square-based pyramid (faces, edges, vertices)', placeholder: 'e.g. 5, 8, 5' }
+        ],
+        type: 'ordered_list',
+        answers: { a: ['5,9,6'], b: ['5,8,5'] },
+        hint: {
+          title: 'Faces, Edges & Vertices of 3D Solids',
+          rule: 'Count flat surfaces (faces), lines (edges), and corners (vertices)',
+          clue: 'A triangular prism has 2 triangular ends + 3 rectangular sides. A square-based pyramid has 1 square bottom + 4 triangular sides meeting at an apex.'
+        },
+        explanation: {
+          concept: 'Properties of 3D Solids (Faces, Edges, Vertices)',
+          guide: '1. Observe the 3D solids in the diagram and count flat surfaces (faces), straight line segments (edges), and corner points (vertices).',
+          steps: '• (a) Triangular Prism: 2 triangular ends + 3 rectangular sides = <strong>5 faces</strong>; 3 + 3 + 3 = <strong>9 edges</strong>; 3 + 3 = <strong>6 vertices</strong>.<br/>• (b) Square-Based Pyramid: 1 square base + 4 triangular sides = <strong>5 faces</strong>; 4 base + 4 slant = <strong>8 edges</strong>; 4 base + 1 apex = <strong>5 vertices</strong>.',
+          finalAnswer: '(a) 5, 9, 6 | (b) 5, 8, 5'
+        }
+      },
+      {
+        id: 'q9',
+        code: 'Exam Q9',
+        section: 'Section A: Core Concepts',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 2,
+        prompt: 'Two rectangles measuring 7 cm by 3 cm and 5 cm by 2 cm are joined edge-to-edge along a 2 cm section without overlapping to make an L-shaped figure. Calculate the perimeter and area of the new shape.',
+        svg: QUESTION_SVGS.q9,
+        inputs: [
+          { id: 'a', label: 'Perimeter', unit: 'cm', placeholder: 'e.g. 30' },
+          { id: 'b', label: 'Area', unit: 'cm²', placeholder: 'e.g. 31' }
+        ],
+        type: 'numeric',
+        answers: { a: [30], b: [31] },
+        hint: {
+          title: 'Perimeter & Area of Joined Rectangles',
+          rule: 'Perimeter = P1 + P2 − 2 × (shared edge) | Area = A1 + A2',
+          clue: 'Perimeter of 7×3 rectangle is 20 cm; perimeter of 5×2 rectangle is 14 cm. Subtract 2 × 2 cm for the hidden shared edge! For Area, simply add (7 × 3) + (5 × 2).'
+        },
+        explanation: {
+          concept: 'Compound L-Shaped Figures (Perimeter & Area)',
+          guide: '1. For Perimeter, add the perimeters of both rectangles and subtract twice the 2 cm shared dashed edge (hidden inside), or add all outer boundary segments.<br/>2. For Area, add the areas of the two non-overlapping rectangles.',
+          steps: '• Perimeter: P1 = 2×(7+3) = 20 cm; P2 = 2×(5+2) = 14 cm. Subtract hidden shared edge: 20 + 14 − 2(2) = 34 − 4 = <strong>30 cm</strong>.<br/>• Area: (7 × 3) + (5 × 2) = 21 + 10 = <strong>31 cm²</strong>.',
+          finalAnswer: 'Perimeter = 30 cm | Area = 31 cm²'
+        }
+      },
+      {
+        id: 'q10',
+        code: 'Exam Q10',
+        section: 'Section A: Core Concepts',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'A family ordered 3 identical pizzas. They ate 2/5 of the first pizza and 3/4 of the second pizza, leaving the third pizza untouched. What fraction of the pizzas was left uneaten?',
+        inputs: [{ id: 'a', label: 'Uneaten pizzas (mixed number or improper fraction)', placeholder: 'e.g. 1 13/20' }],
+        type: 'fraction',
+        answers: { a: ['1 13/20', '33/20', '113/20'] },
+        hint: {
+          title: 'Subtracting & Adding Unlike Fractions',
+          rule: 'Uneaten = (1 − 2/5) + (1 − 3/4) + 1',
+          clue: 'From the 1st pizza, 3/5 is left. From the 2nd pizza, 1/4 is left. The 3rd pizza is 1 whole. Convert 3/5 and 1/4 to a common denominator of 20 and add them with 1.'
+        },
+        explanation: {
+          concept: 'Adding Unlike Fractions with Common Denominator 20',
+          guide: '1. Find the uneaten portion of each of the 3 pizzas.<br/>2. Convert the fractions to a common denominator of 20 and add them together.',
+          steps: '1. 1st pizza left = 1 − 2/5 = 3/5; 2nd pizza left = 1 − 3/4 = 1/4; 3rd pizza left = 1.<br/>2. Convert to twentieths: 3/5 = 12/20 and 1/4 = 5/20.<br/>3. Total left = 12/20 + 5/20 + 1 = 17/20 + 1 = <strong>1 13/20</strong> (or 33/20).',
+          finalAnswer: '1 13/20 (or 33/20)'
+        }
+      },
+      {
+        id: 'q11',
+        code: 'Exam Q11',
+        section: 'Section A: Core Concepts',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'Given that a rectangular garden has an area of 240 m², which has a smaller area: <strong>3/8</strong> of the area or <strong>2/5</strong> of the area?',
+        inputs: [{ id: 'a', label: 'Smaller fraction (write 3/8 or 2/5)', placeholder: 'e.g. 3/8' }],
+        type: 'fraction',
+        answers: { a: ['3/8', '3/8 of the area'] },
+        hint: {
+          title: 'Comparing Fractions of a Quantity',
+          rule: 'Divide by denominator, then multiply by numerator',
+          clue: 'Calculate 3/8 × 240 = (240 ÷ 8) × 3 = 90 m², and 2/5 × 240 = (240 ÷ 5) × 2 = 96 m². Compare 90 m² and 96 m².'
+        },
+        explanation: {
+          concept: 'Calculating & Comparing Fractions of a Quantity',
+          guide: '1. Find the actual area in m² for 3/8 of 240 m².<br/>2. Find the actual area in m² for 2/5 of 240 m².<br/>3. Compare the two areas to see which fraction gives the smaller value.',
+          steps: '1. 3/8 × 240 = (240 ÷ 8) × 3 = 30 × 3 = 90 m².<br/>2. 2/5 × 240 = (240 ÷ 5) × 2 = 48 × 2 = 96 m².<br/>3. Since 90 m² < 96 m², <strong>3/8</strong> of the area is smaller.',
+          finalAnswer: '3/8'
+        }
+      },
+      {
+        id: 'q12',
+        code: 'Exam Q12',
+        section: 'Section A: Core Concepts',
+        topic: '2D Shapes, Quadrilaterals & Triangles',
+        marks: 2,
+        prompt: 'Identify the correct quadrilateral from this list: <strong>Rectangle, Parallelogram, Rhombus, Trapezium</strong>.<br/>(i) It has exactly 1 pair of parallel lines.<br/>(ii) Opposite sides are parallel and equal; it has 4 right angles and 2 lines of symmetry.<br/>(iii) Opposite sides are parallel and equal; it has no lines of symmetry.<br/>(iv) Opposite sides are parallel and all sides are equal; it has 2 lines of symmetry.',
+        svg: QUESTION_SVGS.q12,
+        inputs: [
+          { id: 'a', label: '(i) Quadrilateral', placeholder: 'e.g. Trapezium' },
+          { id: 'b', label: '(ii) Quadrilateral', placeholder: 'e.g. Rectangle' },
+          { id: 'c', label: '(iii) Quadrilateral', placeholder: 'e.g. Parallelogram' },
+          { id: 'd', label: '(iv) Quadrilateral', placeholder: 'e.g. Rhombus' }
+        ],
+        type: 'text',
+        answers: {
+          a: ['trapezium', 'trapezoid'],
+          b: ['rectangle'],
+          c: ['parallelogram'],
+          d: ['rhombus']
+        },
+        hint: {
+          title: 'Identifying Quadrilaterals',
+          rule: 'Check parallel pairs, side lengths, right angles & symmetry lines',
+          clue: 'Only a trapezium has 1 pair of parallel sides. A rectangle has 4 right angles. A parallelogram has 0 lines of symmetry, whereas a rhombus has 4 equal sides and 2 lines of symmetry.'
+        },
+        explanation: {
+          concept: 'Side, Angle, Parallel & Symmetry Properties of Quadrilaterals',
+          guide: 'Match each diagram and property description to its exact quadrilateral name.',
+          steps: '• (i) Exactly 1 pair of parallel sides → <strong>Trapezium</strong>.<br/>• (ii) Opposite sides parallel & equal, 4 right angles, 2 lines of symmetry → <strong>Rectangle</strong>.<br/>• (iii) Opposite sides parallel & equal, 0 lines of symmetry → <strong>Parallelogram</strong>.<br/>• (iv) 4 equal sides, opposite sides parallel, 2 lines of symmetry → <strong>Rhombus</strong>.',
+          finalAnswer: 'Trapezium, Rectangle, Parallelogram, Rhombus'
+        }
+      },
+      {
+        id: 'q13',
+        code: 'Exam Q13',
+        section: 'Section A: Core Concepts',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 3,
+        prompt: 'Convert each of the following expressions.<br/>(a) 9/20 into a percentage<br/>(b) 11/25 into a decimal<br/>(c) 85% into a fraction in its simplest form',
+        inputs: [
+          { id: 'a', label: '(a) Percentage', unit: '%', placeholder: 'e.g. 45' },
+          { id: 'b', label: '(b) Decimal', placeholder: 'e.g. 0.44' },
+          { id: 'c', label: '(c) Simplest fraction', placeholder: 'e.g. 17/20' }
+        ],
+        type: 'mixed_13',
+        answers: { a: [45], b: [0.44], c: ['17/20'] },
+        hint: {
+          title: 'Converting Fractions, Decimals & Percentages',
+          rule: 'Make the denominator 100!',
+          clue: '(a) Multiply top and bottom of 9/20 by 5 to get /100. (b) Multiply top and bottom of 11/25 by 4 to get /100. (c) Write 85/100 and divide top and bottom by 5.'
+        },
+        explanation: {
+          concept: 'Equivalent Conversions via Denominator 100',
+          guide: '1. Scale denominators 20 and 25 up to 100 for (a) and (b).<br/>2. Write 85% as 85/100 and divide by HCF = 5 for (c).',
+          steps: '• (a) 9/20 = (9 × 5)/(20 × 5) = 45/100 = <strong>45%</strong>.<br/>• (b) 11/25 = (11 × 4)/(25 × 4) = 44/100 = <strong>0.44</strong>.<br/>• (c) 85% = 85/100 = (85 ÷ 5)/(100 ÷ 5) = <strong>17/20</strong>.',
+          finalAnswer: '(a) 45% | (b) 0.44 | (c) 17/20'
+        }
+      },
+      {
+        id: 'q14',
+        code: 'Exam Q14',
+        section: 'Section A: Core Concepts',
+        topic: 'Angles & Geometric Reasoning',
+        marks: 2,
+        prompt: 'Answer these questions on angle construction and triangle properties.<br/>(a) Explain how to use a 180° protractor to draw a reflex angle of 315°.<br/>(b) State the side and angle properties that define a scalene triangle.',
+        svg: QUESTION_SVGS.q14,
+        inputs: [
+          { id: 'a', type: 'textarea', label: '(a) Explanation for drawing 315° reflex angle', placeholder: 'Write your step-by-step explanation...' },
+          { id: 'b', type: 'textarea', label: '(b) Side and angle properties of a scalene triangle', placeholder: 'Describe its 3 sides and 3 angles...' }
+        ],
+        type: 'essay',
+        rubric: [
+          '(a) Calculate 360° − 315° = 45°, draw a 45° angle using the 180° protractor, and mark/label the outer reflex angle arc as 315°.',
+          '(b) All 3 sides have different lengths and all 3 interior angles have different sizes (0 lines of symmetry).'
+        ],
+        hint: {
+          title: 'Reflex Angle Construction & Scalene Triangles',
+          rule: '360° − reflex angle = inner angle | Scalene = all different',
+          clue: 'For (a), mention subtracting 315° from 360° to get 45°, drawing 45°, and labeling the outer turn. For (b), mention both the lengths of all 3 sides and the sizes of all 3 angles.'
+        },
+        explanation: {
+          concept: 'Reflex Angle Construction & Scalene Triangle Properties',
+          guide: 'Review the diagram: (a) shows the inner 45° angle and outer 315° reflex arc; (b) shows 3 unequal tick marks and 3 unequal angles.',
+          steps: '• (a) Subtract 315° from 360° to get 45°. Draw a baseline, use the 180° protractor to measure and draw 45°, then draw and label the outer reflex arc as 315°.<br/>• (b) A scalene triangle has all 3 sides of different lengths and all 3 interior angles of different sizes.',
+          finalAnswer: 'See Marking Rubric points above'
+        }
+      },
+      {
+        id: 'q15',
+        code: 'Exam Q15',
+        section: 'Section A: Core Concepts',
+        topic: '3D Shapes, Nets & Isometric Views',
+        marks: 3,
+        prompt: 'Answer both parts on 3D solids and nets.<br/>(a) Name the 3D solid formed by each 2D net:<br/>&nbsp;&nbsp;• Net 1: 4 triangles (1 triangular base and 3 triangular faces)<br/>&nbsp;&nbsp;• Net 2: 6 rectangles (3 pairs of identical rectangular faces)<br/>&nbsp;&nbsp;• Net 3: 3 rectangles and 2 identical triangles<br/>&nbsp;&nbsp;• Net 4: 1 square base and 4 identical triangles<br/>(b) A cuboid drawn on an isometric grid has length = 4 units, width = 2 units, and height = 3 units. How many 1-unit cubes are needed to make this cuboid?',
+        svg: QUESTION_SVGS.q15,
+        inputs: [
+          { id: 'a1', label: 'Net 1 (4 triangles)', placeholder: 'e.g. Triangular pyramid' },
+          { id: 'a2', label: 'Net 2 (6 rectangles)', placeholder: 'e.g. Rectangular prism' },
+          { id: 'a3', label: 'Net 3 (3 rectangles + 2 triangles)', placeholder: 'e.g. Triangular prism' },
+          { id: 'a4', label: 'Net 4 (1 square + 4 triangles)', placeholder: 'e.g. Square-based pyramid' },
+          { id: 'b', label: '(b) Number of 1-unit cubes', unit: 'cubes', placeholder: 'e.g. 24' }
+        ],
+        type: 'mixed_15',
+        answers: {
+          a1: ['triangular pyramid', 'tetrahedron'],
+          a2: ['rectangular prism', 'cuboid'],
+          a3: ['triangular prism'],
+          a4: ['square-based pyramid', 'square pyramid'],
+          b: [24]
+        },
+        hint: {
+          title: '3D Nets & Isometric Cuboid Volume',
+          rule: 'Prisms have 2 identical bases + rectangular sides; Pyramids meet at 1 apex',
+          clue: 'Match each net to its 3D solid name. For (b), multiply length × width × height (4 × 2 × 3) to count all unit cubes.'
+        },
+        explanation: {
+          concept: '2D Nets of 3D Solids & Isometric Cuboid Volume',
+          guide: '1. Observe the 4 flattened nets in the diagram to identify the base and side faces of each solid.<br/>2. For (b), multiply length × width × height from the isometric cuboid.',
+          steps: '• Net 1 (4 triangles) → <strong>Triangular pyramid</strong> (Tetrahedron).<br/>• Net 2 (6 rectangles) → <strong>Rectangular prism</strong> (Cuboid).<br/>• Net 3 (3 rectangles + 2 identical triangles) → <strong>Triangular prism</strong>.<br/>• Net 4 (1 square + 4 triangles) → <strong>Square-based pyramid</strong>.<br/>• (b) Total 1-unit cubes = 4 × 2 × 3 = <strong>24</strong> cubes.',
+          finalAnswer: '(a) Triangular pyramid, Rectangular prism, Triangular prism, Square-based pyramid | (b) 24'
+        }
+      },
+      {
+        id: 'q16',
+        code: 'Exam Q16',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'Complete the mathematical equivalence statements below.<br/>(a) <code>64% = [ ___ ] / 25 = 0.64</code><br/>(b) <code>35% = 7 / [ ___ ] = [ ___ ] (decimal)</code>',
+        inputs: [
+          { id: 'a', label: '(a) Missing numerator over 25', placeholder: 'e.g. 16' },
+          { id: 'b1', label: '(b) Missing denominator under 7', placeholder: 'e.g. 20' },
+          { id: 'b2', label: '(b) Equivalent decimal', placeholder: 'e.g. 0.35' }
+        ],
+        type: 'numeric',
+        answers: { a: [16], b1: [20], b2: [0.35] },
+        hint: {
+          title: 'Equivalent Percentages, Fractions & Decimals',
+          rule: 'Divide or scale denominator to 100',
+          clue: 'For (a), 64/100 divided top and bottom by 4 gives ?/25. For (b), 35/100 divided top and bottom by 5 gives 7/?, and 35 ÷ 100 gives the decimal.'
+        },
+        explanation: {
+          concept: 'Equivalence Between Percentages, Fractions & Decimals',
+          guide: '1. Write each percentage over 100 and simplify by dividing top and bottom by a common factor.<br/>2. Divide by 100 to express as a decimal.',
+          steps: '• (a) 64% = 64/100 = (64 ÷ 4)/(100 ÷ 4) = <strong>16</strong>/25.<br/>• (b) 35% = 35/100 = (35 ÷ 5)/(100 ÷ 5) = 7/<strong>20</strong> = <strong>0.35</strong>.',
+          finalAnswer: '(a) 16 | (b) 20 and 0.35'
+        }
+      },
+      {
+        id: 'q17',
+        code: 'Exam Q17',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'Calculate 15% of $320.40 without a calculator.',
+        inputs: [{ id: 'a', label: '15% of $320.40', unit: '$', placeholder: 'e.g. 48.06' }],
+        type: 'numeric',
+        answers: { a: [48.06] },
+        hint: {
+          title: 'Finding 15% Without a Calculator',
+          rule: '15% = 10% + 5%',
+          clue: 'Move the decimal point 1 place left to find 10% ($32.04). Halve 10% to get 5% ($16.02). Add them together!'
+        },
+        explanation: {
+          concept: 'Mental Percentage Decomposition: 15% = 10% + 5%',
+          guide: '1. Find 10% by shifting the decimal point one place to the left.<br/>2. Find 5% by taking half of 10%.<br/>3. Add 10% and 5% together.',
+          steps: '1. 10% of $320.40 = $32.04.<br/>2. 5% of $320.40 = $32.04 ÷ 2 = $16.02.<br/>3. 15% = $32.04 + $16.02 = <strong>$48.06</strong>.',
+          finalAnswer: '$48.06'
+        }
+      },
+      {
+        id: 'q18',
+        code: 'Exam Q18',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 1,
+        prompt: 'The area of one square face of a cube is 24 cm². Calculate the total surface area of the cube.',
+        svg: QUESTION_SVGS.q18,
+        inputs: [{ id: 'a', label: 'Total surface area', unit: 'cm²', placeholder: 'e.g. 144' }],
+        type: 'numeric',
+        answers: { a: [144] },
+        hint: {
+          title: 'Total Surface Area of a Cube',
+          rule: 'TSA = 6 × (area of 1 face)',
+          clue: 'A cube has 6 equal square faces. Multiply 24 cm² by 6.'
+        },
+        explanation: {
+          concept: 'Total Surface Area of a Cube: TSA = 6 × (area of 1 face)',
+          guide: '1. As shown in the cube diagram, one face has area 24 cm².<br/>2. Since all 6 faces of a cube are identical squares, multiply 24 cm² by 6.',
+          steps: '1. TSA = 6 × 24 cm² = <strong>144 cm²</strong>.',
+          finalAnswer: '144 cm²'
+        }
+      },
+      {
+        id: 'q19',
+        code: 'Exam Q19',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'Convert each improper fraction into a mixed number.<br/>(a) 47/7<br/>(b) 61/8',
+        inputs: [
+          { id: 'a', label: '(a) 47/7 as a mixed number', placeholder: 'e.g. 6 5/7' },
+          { id: 'b', label: '(b) 61/8 as a mixed number', placeholder: 'e.g. 7 5/8' }
+        ],
+        type: 'fraction',
+        answers: { a: ['6 5/7', '65/7'], b: ['7 5/8', '75/8'] },
+        hint: {
+          title: 'Improper Fraction to Mixed Number',
+          rule: 'Divide numerator by denominator',
+          clue: 'For (a), 47 ÷ 7 = 6 remainder 5. For (b), 61 ÷ 8 = 7 remainder 5.'
+        },
+        explanation: {
+          concept: 'Converting Improper Fractions to Mixed Numbers',
+          guide: '1. Divide the numerator by the denominator.<br/>2. Write the quotient as the whole number and the remainder over the original denominator.',
+          steps: '• (a) 47 ÷ 7 = 6 remainder 5 (since 7 × 6 = 42) → <strong>6 5/7</strong>.<br/>• (b) 61 ÷ 8 = 7 remainder 5 (since 8 × 7 = 56) → <strong>7 5/8</strong>.',
+          finalAnswer: '(a) 6 5/7 | (b) 7 5/8'
+        }
+      },
+      {
+        id: 'q20',
+        code: 'Exam Q20',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 2,
+        prompt: 'Jamila joins two identical rectangles edge-to-edge without overlapping to make a new shape. Write <strong>Always true</strong>, <strong>Sometimes true</strong>, or <strong>Never true</strong> for each statement:<br/>(i) The perimeter of the new shape is twice the perimeter of one rectangle.<br/>(ii) The area of the new shape is twice the area of one rectangle.',
+        svg: QUESTION_SVGS.q20,
+        inputs: [
+          { id: 'a', label: '(i) Perimeter statement', placeholder: 'Always true / Sometimes true / Never true' },
+          { id: 'b', label: '(ii) Area statement', placeholder: 'Always true / Sometimes true / Never true' }
+        ],
+        type: 'text',
+        answers: {
+          a: ['never true', 'never'],
+          b: ['always true', 'always']
+        },
+        hint: {
+          title: 'Joining Identical Shapes',
+          rule: 'Hidden shared edges reduce perimeter; non-overlapping area adds up',
+          clue: 'When two rectangles touch edge-to-edge, the touching edges go inside the shape, so the outer perimeter is always LESS than double. Meanwhile, flat space inside never disappears!'
+        },
+        explanation: {
+          concept: 'Effect of Joining Shapes on Perimeter & Area',
+          guide: '1. Look at the dashed red line in the diagram: joining two edges hides them inside the new shape, reducing the outer boundary.<br/>2. Because there is no overlap, the total flat surface area inside is simply doubled.',
+          steps: '• (i) <strong>Never true</strong> — Joining two edges hides them inside the shape, so the new perimeter is always less than twice the perimeter of one rectangle.<br/>• (ii) <strong>Always true</strong> — Since the two identical rectangles do not overlap, total area is always 2 × area of one rectangle.',
+          finalAnswer: '(i) Never true | (ii) Always true'
+        }
+      },
+      {
+        id: 'q21',
+        code: 'Exam Q21',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Ratio & Proportion',
+        marks: 2,
+        prompt: 'Amir and Bella shared some stickers in the ratio 4 : 9. After Bella bought another 135 stickers, the new ratio of Amir\'s stickers to Bella\'s stickers became 8 : 23. How many stickers did Amir have?',
+        inputs: [{ id: 'a', label: "Amir's stickers", unit: 'stickers', placeholder: 'e.g. 216' }],
+        type: 'numeric',
+        answers: { a: [216] },
+        hint: {
+          title: 'Constant-Part Ratio Strategy',
+          rule: 'Amir’s stickers did not change!',
+          clue: 'Multiply 4 : 9 by 2 so Amir has 8 units in both ratios: 8 : 18 becomes 8 : 23. Bella gained 23 − 18 = 5 units = 135 stickers, so 1 unit = 27. Multiply 8 × 27 for Amir.'
+        },
+        explanation: {
+          concept: 'Constant-Part Ratio (Amir’s Stickers Unchanged)',
+          guide: '1. Make Amir’s ratio units equal in both ratios (multiply 4 : 9 by 2).<br/>2. Find Bella’s unit increase and equate it to 135 stickers to find 1 unit.<br/>3. Multiply Amir’s 8 units by the value of 1 unit.',
+          steps: '1. Initial ratio: 4 : 9 = 8 : 18; New ratio = 8 : 23.<br/>2. Bella’s increase = 23 − 18 = 5 units = 135 stickers.<br/>3. 1 unit = 135 ÷ 5 = 27 stickers.<br/>4. Amir’s stickers = 8 × 27 = <strong>216</strong> stickers.',
+          finalAnswer: '216 stickers'
+        }
+      },
+      {
+        id: 'q22',
+        code: 'Exam Q22',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 2,
+        prompt: 'Danial has a square piece of paper with an area of 81 cm². He cuts the square exactly in half along a straight line to make two identical rectangles. Calculate the perimeter of one of the rectangles.',
+        svg: QUESTION_SVGS.q22,
+        inputs: [{ id: 'a', label: 'Perimeter of one rectangle', unit: 'cm', placeholder: 'e.g. 27' }],
+        type: 'numeric',
+        answers: { a: [27] },
+        hint: {
+          title: 'Cutting a Square in Half',
+          rule: 'Side × Side = 81 cm² → P = 2 × (length + width)',
+          clue: 'Since 9 × 9 = 81, the square is 9 cm by 9 cm. Cutting it in half gives two rectangles measuring 9 cm by 4.5 cm. Find 2 × (9 + 4.5).'
+        },
+        explanation: {
+          concept: 'Square Side Length & Perimeter of Half-Rectangle',
+          guide: '1. Find the side length of the square from Area = side × side = 81 cm².<br/>2. Cutting the square in half along the dashed line halves one dimension to 4.5 cm while keeping the other at 9 cm.<br/>3. Calculate P = 2 × (length + width).',
+          steps: '1. Since 9 × 9 = 81, the square is 9 cm × 9 cm.<br/>2. Each half rectangle measures 9 cm × 4.5 cm.<br/>3. Perimeter = 2 × (9 + 4.5) = 2 × 13.5 = <strong>27 cm</strong>.',
+          finalAnswer: '27 cm'
+        }
+      },
+      {
+        id: 'q23',
+        code: 'Exam Q23',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 2,
+        prompt: 'A right-angled triangle has a base of 12 cm, a vertical height of 9 cm, and a slanted third side of 15 cm. Calculate the perimeter and area of the triangle.',
+        svg: QUESTION_SVGS.q23,
+        inputs: [
+          { id: 'a', label: 'Perimeter', unit: 'cm', placeholder: 'e.g. 36' },
+          { id: 'b', label: 'Area', unit: 'cm²', placeholder: 'e.g. 54' }
+        ],
+        type: 'numeric',
+        answers: { a: [36], b: [54] },
+        hint: {
+          title: 'Right-Angled Triangle Perimeter & Area',
+          rule: 'P = sum of all 3 sides | A = (base × vertical height) ÷ 2',
+          clue: 'For Perimeter, add all three sides (12 + 9 + 15). For Area, ignore the 15 cm slanted side and calculate (12 × 9) ÷ 2.'
+        },
+        explanation: {
+          concept: 'Perimeter & Area of a Right-Angled Triangle',
+          guide: '1. Perimeter adds all three outer sides shown in the diagram.<br/>2. Area uses only the two perpendicular sides (base 12 cm and height 9 cm), ignoring the 15 cm hypotenuse.',
+          steps: '• Perimeter = 12 + 9 + 15 = <strong>36 cm</strong>.<br/>• Area = (12 × 9) ÷ 2 = 108 ÷ 2 = <strong>54 cm²</strong>.',
+          finalAnswer: 'Perimeter = 36 cm | Area = 54 cm²'
+        }
+      },
+      {
+        id: 'q24',
+        code: 'Exam Q24',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'Maya has a book containing 150 pages. She reads 1/3 of the book on Monday and 2/5 of the book on Tuesday.<br/>(a) How many pages does she read altogether?<br/>(b) What fraction of the book has she not read? Give your answer in its simplest form.',
+        inputs: [
+          { id: 'a', label: '(a) Pages read altogether', unit: 'pages', placeholder: 'e.g. 110' },
+          { id: 'b', label: '(b) Unread fraction (simplest form)', placeholder: 'e.g. 4/15' }
+        ],
+        type: 'mixed_24',
+        answers: { a: [110], b: ['4/15'] },
+        hint: {
+          title: 'Fractions of a Total Quantity',
+          rule: 'Monday = 1/3 × 150 | Tuesday = 2/5 × 150',
+          clue: 'Monday: 150 ÷ 3 = 50 pages. Tuesday: (150 ÷ 5) × 2 = 60 pages. Add them for (a). For (b), put unread pages (150 − 110 = 40) over 150 and simplify!'
+        },
+        explanation: {
+          concept: 'Fractions of a Quantity & Simplifying Remaining Fraction',
+          guide: '1. Find pages read on Monday (1/3 of 150) and Tuesday (2/5 of 150), then add.<br/>2. Subtract read pages from 150 to find unread pages, place over 150, and simplify.',
+          steps: '• (a) Monday = 1/3 × 150 = 50 pages; Tuesday = 2/5 × 150 = 60 pages → Total read = 50 + 60 = <strong>110 pages</strong>.<br/>• (b) Unread pages = 150 − 110 = 40 pages → Unread fraction = 40/150 = <strong>4/15</strong>.',
+          finalAnswer: '(a) 110 pages | (b) 4/15'
+        }
+      },
+      {
+        id: 'q25',
+        code: 'Exam Q25',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'There are 240 books in the school library. 35% of the books are storybooks, 20% are science books, and the rest are history books.<br/>(a) How many storybooks are there?<br/>(b) How many history books are there?',
+        inputs: [
+          { id: 'a', label: '(a) Storybooks', unit: 'books', placeholder: 'e.g. 84' },
+          { id: 'b', label: '(b) History books', unit: 'books', placeholder: 'e.g. 108' }
+        ],
+        type: 'numeric',
+        answers: { a: [84], b: [108] },
+        hint: {
+          title: 'Multi-Step Percentage Word Problem',
+          rule: 'History % = 100% − (35% + 20%)',
+          clue: 'For (a), find 35% of 240 (10% = 24, so 30% = 72 and 5% = 12 → 84). For (b), history books are 45% of 240.'
+        },
+        explanation: {
+          concept: 'Multi-Step Percentage Breakdown of 240 Books',
+          guide: '1. Calculate 35% of 240 for storybooks.<br/>2. Subtract 35% + 20% = 55% from 100% to get 45% for history books, then calculate 45% of 240.',
+          steps: '• (a) Storybooks = 35% × 240 = (30% + 5%) × 240 = 72 + 12 = <strong>84</strong> books.<br/>• (b) History % = 100% − (35% + 20%) = 45% → History books = 45% × 240 = (40% + 5%) × 240 = 96 + 12 = <strong>108</strong> books.',
+          finalAnswer: '(a) 84 | (b) 108'
+        }
+      },
+      {
+        id: 'q26',
+        code: 'Exam Q26',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 1,
+        prompt: 'There is 1/3 of a chocolate bar in Zara\'s fridge. Zara shares the chocolate bar equally with her friend, Lina. What fraction of the whole chocolate bar do they get each?',
+        inputs: [{ id: 'a', label: 'Fraction each gets', placeholder: 'e.g. 1/6' }],
+        type: 'fraction',
+        answers: { a: ['1/6'] },
+        hint: {
+          title: 'Dividing a Unit Fraction by a Whole Number',
+          rule: '1/3 ÷ 2 = 1/3 × 1/2',
+          clue: 'Splitting 1/3 into 2 equal halves doubles the denominator: 1/(3 × 2).'
+        },
+        explanation: {
+          concept: 'Dividing a Fraction by a Whole Number: (a/b) ÷ n = (a/b) × (1/n)',
+          guide: '1. Zara and Lina are 2 people sharing 1/3 equally.<br/>2. Divide 1/3 by 2 (which is the same as multiplying by 1/2).',
+          steps: '1. 1/3 ÷ 2 = 1/3 × 1/2 = <strong>1/6</strong> of the whole chocolate bar each.',
+          finalAnswer: '1/6'
+        }
+      },
+      {
+        id: 'q27',
+        code: 'Exam Q27',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Fractions, Decimals & Percentages',
+        marks: 2,
+        prompt: 'Adam always saves 50% of his monthly allowance. If his allowance decreases by 10%, his savings will decrease by $18. How much is Adam\'s original monthly allowance?',
+        inputs: [{ id: 'a', label: 'Original monthly allowance', unit: '$', placeholder: 'e.g. 360' }],
+        type: 'numeric',
+        answers: { a: [360] },
+        hint: {
+          title: 'Reverse Percentage Problem',
+          rule: '10% of savings = $18 → 100% of savings = $180',
+          clue: 'If 10% of his savings is $18, his full savings is $18 × 10 = $180. Since his savings is 50% (half) of his allowance, double $180!'
+        },
+        explanation: {
+          concept: 'Reverse Percentage Reasoning',
+          guide: '1. A 10% decrease in allowance causes a 10% decrease in his savings.<br/>2. Since 10% of his savings = $18, multiply by 10 to find his original savings.<br/>3. Since savings = 50% (half) of his allowance, double the savings to find the original allowance.',
+          steps: '1. 10% of savings = $18 → Original savings (100%) = $18 × 10 = $180.<br/>2. Since savings = 50% of allowance, Original allowance = $180 × 2 = <strong>$360</strong>.',
+          finalAnswer: '$360'
+        }
+      },
+      {
+        id: 'q28',
+        code: 'Exam Q28',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Perimeter, Area & Surface Area',
+        marks: 3,
+        prompt: 'An L-shaped study hall is formed by joining two rectangles edge-to-edge without overlapping: Rectangle A measures 10 m by 4 m, and Rectangle B measures 6 m by 3 m, joined along a 3 m shared edge. Calculate the perimeter and area of the hall.',
+        svg: QUESTION_SVGS.q28,
+        inputs: [
+          { id: 'a', label: 'Perimeter', unit: 'm', placeholder: 'e.g. 40' },
+          { id: 'b', label: 'Area', unit: 'm²', placeholder: 'e.g. 58' }
+        ],
+        type: 'numeric',
+        answers: { a: [40], b: [58] },
+        hint: {
+          title: 'L-Shaped Hall Perimeter & Area',
+          rule: 'P = P_A + P_B − 2 × (shared edge) | Area = Area_A + Area_B',
+          clue: 'Perimeter of Rect A = 2×(10+4) = 28 m; Perimeter of Rect B = 2×(6+3) = 18 m. Subtract 2 × 3 m = 6 m for the shared edge! For Area, add (10 × 4) + (6 × 3).'
+        },
+        explanation: {
+          concept: 'Compound L-Shape Perimeter & Area',
+          guide: '1. From the diagram, Rect A (10 m × 4 m) and Rect B (6 m × 3 m) share a 3 m dashed edge.<br/>2. Subtract 2 × 3 m from the sum of their perimeters to get the outer perimeter, and add their areas for total area.',
+          steps: '• Perimeter: P_A = 2×(10+4) = 28 m; P_B = 2×(6+3) = 18 m → P = 28 + 18 − 2(3) = 46 − 6 = <strong>40 m</strong>.<br/>• Area: (10 × 4) + (6 × 3) = 40 + 18 = <strong>58 m²</strong>.',
+          finalAnswer: 'Perimeter = 40 m | Area = 58 m²'
+        }
+      },
+      {
+        id: 'q29',
+        code: 'Exam Q29',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Coordinate Grids, Translation & Reflection',
+        marks: 3,
+        prompt: 'Triangle T on a coordinate grid has vertices at (2, 1), (5, 1), and (2, 4).<br/>(a) Triangle T is reflected across the x-axis. Write the coordinates of the three reflected vertices.<br/>(b) A student reflects the vertex (2, 1) across the horizontal mirror line <code>y = -1</code> and writes <code>(2, -1)</code>. Explain why this is incorrect and give the correct coordinates.',
+        svg: QUESTION_SVGS.q29,
+        inputs: [
+          { id: 'a', label: '(a) Three reflected vertices across x-axis', placeholder: 'e.g. (2, -1), (5, -1), (2, -4)' },
+          { id: 'b', type: 'textarea', label: '(b) Explanation & correct coordinates', placeholder: 'Explain the distance from y = -1 and state the correct coordinates...' }
+        ],
+        type: 'mixed_29',
+        answers: {
+          a: ['(2,-1),(5,-1),(2,-4)'],
+          rubric: [
+            '(a) Across the x-axis (y = 0), negate the y-coordinates: (2, -1), (5, -1), and (2, -4).',
+            '(b) Incorrect because (2, 1) is 2 units above the mirror line y = -1, so its reflected image must be 2 units below y = -1 (−1 − 2 = −3), giving the correct coordinates (2, -3).'
+          ]
+        },
+        hint: {
+          title: 'Reflection Across the x-axis & Across y = -1',
+          rule: 'Across x-axis: (x, y) → (x, -y) | Same distance on both sides of mirror line',
+          clue: 'For (a), keep each x-value and flip the y-values to negative. For (b), count how many units (2, 1) is above y = -1 (2 units), then go 2 units BELOW y = -1!'
+        },
+        explanation: {
+          concept: 'Reflection Across the x-axis & Across Horizontal Mirror Line y = -1',
+          guide: '1. Across the x-axis (y = 0), every point (x, y) reflects to (x, -y).<br/>2. Across y = -1 (the red dashed line in the grid), count the vertical grid squares from (2, 1) to y = -1, then count the same distance below y = -1.',
+          steps: '• (a) Negating the y-coordinates of (2, 1), (5, 1), and (2, 4) gives <strong>(2, -1), (5, -1), (2, -4)</strong>.<br/>• (b) (2, 1) is <strong>2 units above</strong> y = -1, so its reflection must be <strong>2 units below</strong> y = -1 (−1 − 2 = −3), which gives <strong>(2, -3)</strong> (not on the mirror line itself).',
+          finalAnswer: '(a) (2, -1), (5, -1), (2, -4) | (b) Correct coordinates: (2, -3)'
+        }
+      },
+      {
+        id: 'q30',
+        code: 'Exam Q30',
+        section: 'Section B: Multi-Step Application',
+        topic: 'Angles & Geometric Reasoning',
+        marks: 2,
+        prompt: 'In parallelogram DEFG, side GF is extended in a straight line to point H. A straight line connects E to H, crossing side DF at point J. Given that ∠FGE = 124° and ∠DJE = 139°, calculate the size of ∠EHG.',
+        svg: QUESTION_SVGS.q30,
+        inputs: [{ id: 'a', label: 'Angle EHG (∠EHG)', unit: '°', placeholder: 'e.g. 15' }],
+        type: 'numeric',
+        answers: { a: [15] },
+        hint: {
+          title: 'Angles in Parallelograms, Straight Lines & Triangles',
+          rule: 'Parallel lines give equal corresponding angles; Triangle angles sum to 180°',
+          clue: '1. Since DF ∥ EG, corresponding angle ∠HFJ = ∠FGE = 124°. 2. Along straight line EJH, ∠HJF = 180° − 139° = 41°. 3. In △HFJ, calculate 180° − (124° + 41°).'
+        },
+        explanation: {
+          concept: 'Parallel Line Angles, Straight-Line Angles & Triangle Angle Sum',
+          guide: '1. Use parallel sides DF ∥ EG in parallelogram DEFG to find corresponding angle ∠HFJ.<br/>2. Use straight line EJH to find ∠HJF.<br/>3. Subtract those two angles from 180° inside △HFJ.',
+          steps: '1. Since DF ∥ EG, corresponding angle ∠HFJ = ∠FGE = 124°.<br/>2. Along straight line EJH, ∠HJF = 180° − 139° = 41°.<br/>3. In △HFJ, ∠EHG = 180° − (124° + 41°) = 180° − 165° = <strong>15°</strong>.',
+          finalAnswer: '15°'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'fep_grade5_math_state_v1';
+
+    let appState = {
+      currentView: 'home',
+      activeTopicIndex: 0,
+      currentQIndex: 0,
+      userAnswers: {},     // { qId: { inputId: value } }
+      questionStatus: {},  // { qId: 'correct' | 'incorrect' }
+      revealedSolutions: {} // { qId: true }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & VIEW SWITCHING
+    // =========================================================================
+    function switchView(viewName) {
+      appState.currentView = viewName;
+      saveState();
+
+      ['home', 'materials', 'practice', 'results'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      // Update active nav styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-crimson-600', 'text-white', 'shadow-xs');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const activeNav = document.getElementById(`nav-${viewName}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeNav.classList.add('bg-crimson-600', 'text-white', 'shadow-xs');
+      }
+
+      if (viewName === 'home') renderHomeDashboard();
+      if (viewName === 'materials') renderMaterialsView();
+      if (viewName === 'practice') renderQuestionView();
+      if (viewName === 'results') renderResultsView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTopicMaterial(topicIdx) {
+      appState.activeTopicIndex = topicIdx;
+      switchView('materials');
+    }
+
+    // =========================================================================
+    // 6. RENDER HOME DASHBOARD
+    // =========================================================================
+    function renderHomeDashboard() {
+      const total = QUESTIONS.length;
+      const completed = Object.values(appState.questionStatus).filter(s => s === 'correct').length;
+      const pct = Math.round((completed / total) * 100);
+
+      document.getElementById('dash-completed').textContent = completed;
+      document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+      document.getElementById('nav-badge').textContent = `${completed}/${total}`;
+
+      const grid = document.getElementById('home-topics-grid');
+      grid.innerHTML = STUDY_TOPICS.map((t, idx) => `
+        <button onclick="openTopicMaterial(${idx})" class="text-left p-4 rounded-2xl border ${idx === 0 ? 'border-crimson-200 bg-crimson-50/40' : 'border-slate-200 bg-white'} hover:border-crimson-400 transition flex flex-col justify-between group">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ${idx === 0 ? 'text-crimson-600' : 'text-slate-400'}">${t.badge}</span>
+            <h3 class="font-bold text-slate-900 text-sm mt-1 group-hover:text-crimson-600 transition">${t.shortTitle}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">${t.summary}</p>
+          </div>
+          <span class="mt-3 text-xs font-bold text-emerald-700 inline-flex items-center gap-1">Read Notes →</span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. RENDER STUDY MATERIALS VIEW
+    // =========================================================================
+    function renderMaterialsView() {
+      const toc = document.getElementById('materials-toc');
+      toc.innerHTML = STUDY_TOPICS.map((t, idx) => {
+        const active = idx === appState.activeTopicIndex;
+        return `
+          <button onclick="selectMaterialTopic(${idx})" class="shrink-0 lg:w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-between gap-2 ${
+            active
+              ? 'bg-crimson-600 text-white shadow-xs'
+              : 'bg-slate-50 lg:bg-transparent text-slate-700 hover:bg-slate-100'
+          }">
+            <span class="truncate">${t.shortTitle}</span>
+            ${idx === 0 ? `<span class="px-1.5 py-0.5 rounded text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-crimson-100 text-crimson-700'}">Focus</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const topic = STUDY_TOPICS[appState.activeTopicIndex] || STUDY_TOPICS[0];
+      const contentArea = document.getElementById('material-content-area');
+      contentArea.innerHTML = `
+        ${topic.html}
+        <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            ${appState.activeTopicIndex > 0 ? `<button onclick="selectMaterialTopic(${appState.activeTopicIndex - 1})" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Previous Topic</button>` : ''}
+            ${appState.activeTopicIndex < STUDY_TOPICS.length - 1 ? `<button onclick="selectMaterialTopic(${appState.activeTopicIndex + 1})" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">Next Topic →</button>` : ''}
+          </div>
+          <button onclick="switchView('practice')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+            Practice Exam Questions →
+          </button>
+        </div>
+      `;
+    }
+
+    function selectMaterialTopic(idx) {
+      appState.activeTopicIndex = idx;
+      saveState();
+      renderMaterialsView();
+    }
+
+    // =========================================================================
+    // 8. RENDER EXAM PRACTICE VIEW
+    // =========================================================================
+    function toggleNavDrawer() {
+      const drawer = document.getElementById('question-nav-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function jumpToQuestion(idx) {
+      appState.currentQIndex = idx;
+      saveState();
+      renderQuestionView();
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = appState.currentQIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        appState.currentQIndex = nextIdx;
+        saveState();
+        renderQuestionView();
+      } else if (nextIdx >= QUESTIONS.length) {
+        switchView('results');
+      }
+    }
+
+    function renderQuestionView() {
+      const total = QUESTIONS.length;
+      const idx = appState.currentQIndex;
+      const q = QUESTIONS[idx];
+
+      // Update overall progress metrics
+      const completed = Object.values(appState.questionStatus).filter(s => s === 'correct').length;
+      const pct = Math.round((completed / total) * 100);
+      document.getElementById('nav-badge').textContent = `${completed}/${total}`;
+      document.getElementById('practice-status-summary').textContent = `${completed} Completed • ${total - completed} Remaining`;
+      document.getElementById('practice-percent-text').textContent = `${pct}%`;
+      document.getElementById('practice-progress-bar').style.width = `${pct}%`;
+
+      // Question Navigator Grid
+      const grid = document.getElementById('question-grid-buttons');
+      grid.innerHTML = QUESTIONS.map((item, i) => {
+        const st = appState.questionStatus[item.id];
+        const isCurrent = i === idx;
+        let classes = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+        if (st === 'correct') classes = 'bg-emerald-600 text-white';
+        else if (st === 'incorrect') classes = 'bg-crimson-500 text-white';
+        if (isCurrent) classes += ' ring-2 ring-offset-1 ring-slate-900';
+
+        return `<button onclick="jumpToQuestion(${i})" class="h-8 rounded-lg text-xs font-bold transition ${classes}">${i + 1}</button>`;
+      }).join('');
+
+      // Header Tags
+      document.getElementById('q-section-tag').textContent = q.section;
+      document.getElementById('q-topic-tag').textContent = q.topic;
+      document.getElementById('q-progress-label').textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById('q-number-pill').textContent = q.code;
+      document.getElementById('q-marks-pill').textContent = `[${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}]`;
+
+      // Status Badge
+      const badge = document.getElementById('q-state-badge');
+      const currentStatus = appState.questionStatus[q.id];
+      if (currentStatus === 'correct') {
+        badge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-700';
+        badge.textContent = '✓ Completed';
+      } else if (currentStatus === 'incorrect') {
+        badge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-crimson-100 text-crimson-700';
+        badge.textContent = 'Needs Retry';
+      } else {
+        badge.className = 'hidden';
+      }
+
+      // Question Body + Diagram (if needed)
+      document.getElementById('q-body').innerHTML = `
+        <div class="text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+          ${q.prompt}
+        </div>
+        ${q.svg ? q.svg : ''}
+      `;
+
+      // Inputs Area
+      const savedVals = appState.userAnswers[q.id] || {};
+      const inputsContainer = document.getElementById('q-inputs-area');
+      inputsContainer.innerHTML = q.inputs.map(inp => {
+        const val = savedVals[inp.id] !== undefined ? escapeHtml(savedVals[inp.id]) : '';
+        if (inp.type === 'textarea') {
+          return `
+            <div class="space-y-1.5">
+              <label for="inp-${inp.id}" class="block text-xs font-bold text-slate-700">${inp.label}</label>
+              <textarea id="inp-${inp.id}" rows="3" oninput="handleInputChange('${q.id}', '${inp.id}', this.value)" placeholder="${inp.placeholder || ''}"
+                class="w-full rounded-xl border border-slate-300 focus:border-crimson-500 focus:ring-2 focus:ring-crimson-100 p-3 text-sm text-slate-900 outline-none transition">${val}</textarea>
+            </div>
+          `;
+        }
+        return `
+          <div class="space-y-1.5 max-w-md">
+            <label for="inp-${inp.id}" class="block text-xs font-bold text-slate-700">${inp.label}</label>
+            <div class="flex items-center gap-2">
+              <input id="inp-${inp.id}" type="text" value="${val}" oninput="handleInputChange('${q.id}', '${inp.id}', this.value)"
+                onkeydown="if(event.key==='Enter') checkCurrentAnswer()"
+                placeholder="${inp.placeholder || ''}"
+                class="flex-1 rounded-xl border border-slate-300 focus:border-crimson-500 focus:ring-2 focus:ring-crimson-100 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none transition" />
+              ${inp.unit ? `<span class="px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">${inp.unit}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Reset Feedback Box unless already checked
+      const fbBox = document.getElementById('q-feedback-box');
+      if (currentStatus === 'correct') {
+        showFeedbackBanner(true, q);
+      } else if (currentStatus === 'incorrect') {
+        showFeedbackBanner(false, q);
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      // Prev / Next button states
+      document.getElementById('btn-prev-q').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      nextBtn.textContent = idx === total - 1 ? 'Finish & View Results →' : 'Next Question →';
+    }
+
+    function handleInputChange(qId, inputId, val) {
+      if (!appState.userAnswers[qId]) appState.userAnswers[qId] = {};
+      appState.userAnswers[qId][inputId] = val;
+      saveState();
+    }
+
+    // =========================================================================
+    // 9. SMART ANSWER NORMALIZATION & EVALUATION ENGINE
+    // =========================================================================
+    function normalizeNumber(str) {
+      if (str === null || str === undefined) return NaN;
+      // Remove $, commas, degree signs, units, spaces
+      const cleaned = String(str)
+        .replace(/[$°,]/g, '')
+        .replace(/\b(cm2|cm²|m2|m²|cm|m|g|cubes|marbles|stickers|pages|books)\b/gi, '')
+        .trim();
+      if (!cleaned) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function normalizeFraction(str) {
+      return String(str)
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeCoords(str) {
+      // Converts "(1, 1)" or "1, 1" -> "1,1"
+      return String(str)
+        .replace(/[()\s]/g, '')
+        .trim();
+    }
+
+    function checkCurrentAnswer() {
+      const q = QUESTIONS[appState.currentQIndex];
+      const userObj = appState.userAnswers[q.id] || {};
+
+      // Check if empty
+      const hasAnyInput = q.inputs.some(inp => (userObj[inp.id] || '').trim().length > 0);
+      if (!hasAnyInput) {
+        const fbBox = document.getElementById('q-feedback-box');
+        fbBox.className = 'rounded-2xl p-4 border border-crimson-200 bg-crimson-50 text-crimson-800 text-sm font-semibold';
+        fbBox.innerHTML = 'Please enter your answer in the field above before checking!';
+        return;
+      }
+
+      let isAllCorrect = true;
+
+      if (q.type === 'numeric') {
+        for (const inp of q.inputs) {
+          const val = normalizeNumber(userObj[inp.id]);
+          const expectedList = q.answers[inp.id];
+          const match = expectedList.some(exp => Math.abs(val - exp) < 0.015);
+          if (!match) isAllCorrect = false;
+        }
+      } else if (q.type === 'fraction') {
+        for (const inp of q.inputs) {
+          const val = normalizeFraction(userObj[inp.id]);
+          const expectedList = q.answers[inp.id].map(x => normalizeFraction(x));
+          if (!expectedList.includes(val)) isAllCorrect = false;
+        }
+      } else if (q.type === 'coords') {
+        for (const inp of q.inputs) {
+          const val = normalizeCoords(userObj[inp.id]);
+          const expectedList = q.answers[inp.id];
+          if (!expectedList.includes(val)) isAllCorrect = false;
+        }
+      } else if (q.type === 'list_numbers') {
+        for (const inp of q.inputs) {
+          const nums = (String(userObj[inp.id]).match(/\d+/g) || []).join(',');
+          if (!q.answers[inp.id].includes(nums)) isAllCorrect = false;
+        }
+      } else if (q.type === 'ordered_list') {
+        for (const inp of q.inputs) {
+          const nums = (String(userObj[inp.id]).match(/\d+/g) || []).join(',');
+          if (!q.answers[inp.id].includes(nums)) isAllCorrect = false;
+        }
+      } else if (q.type === 'text') {
+        for (const inp of q.inputs) {
+          const val = String(userObj[inp.id] || '').toLowerCase().trim();
+          const expectedList = q.answers[inp.id].map(x => x.toLowerCase());
+          if (!expectedList.includes(val)) isAllCorrect = false;
+        }
+      } else if (q.type === 'mixed_13') {
+        const vA = normalizeNumber(userObj.a);
+        const vB = normalizeNumber(userObj.b);
+        const vC = normalizeFraction(userObj.c);
+        isAllCorrect = Math.abs(vA - 45) < 0.01 && Math.abs(vB - 0.44) < 0.01 && vC === '17/20';
+      } else if (q.type === 'mixed_15') {
+        const ok1 = q.answers.a1.includes(String(userObj.a1 || '').toLowerCase().trim());
+        const ok2 = q.answers.a2.includes(String(userObj.a2 || '').toLowerCase().trim());
+        const ok3 = q.answers.a3.includes(String(userObj.a3 || '').toLowerCase().trim());
+        const ok4 = q.answers.a4.includes(String(userObj.a4 || '').toLowerCase().trim());
+        const okB = Math.abs(normalizeNumber(userObj.b) - 24) < 0.01;
+        isAllCorrect = ok1 && ok2 && ok3 && ok4 && okB;
+      } else if (q.type === 'mixed_24') {
+        const okA = Math.abs(normalizeNumber(userObj.a) - 110) < 0.01;
+        const okB = normalizeFraction(userObj.b) === '4/15';
+        isAllCorrect = okA && okB;
+      } else if (q.type === 'essay') {
+        // Open-ended conceptual explanations: check minimum thoughtful response & display official rubric
+        const ansA = String(userObj.a || '').trim();
+        const ansB = String(userObj.b || '').trim();
+        if (ansA.length < 10 || ansB.length < 10) {
+          isAllCorrect = false;
+        } else {
+          appState.questionStatus[q.id] = 'correct';
+          saveState();
+          renderQuestionView();
+          showEssayRubricBanner(q.rubric, q.explanation);
+          return;
+        }
+      } else if (q.type === 'mixed_29') {
+        const coordsVal = normalizeCoords(userObj.a);
+        const okA = coordsVal === '(2,-1),(5,-1),(2,-4)' || coordsVal === '2,-1,5,-1,2,-4';
+        const expB = String(userObj.b || '').trim();
+        if (!okA || expB.length < 10) {
+          isAllCorrect = false;
+        } else {
+          appState.questionStatus[q.id] = 'correct';
+          saveState();
+          renderQuestionView();
+          showEssayRubricBanner(q.answers.rubric, q.explanation);
+          return;
+        }
+      }
+
+      appState.questionStatus[q.id] = isAllCorrect ? 'correct' : 'incorrect';
+      saveState();
+      renderQuestionView();
+      showFeedbackBanner(isAllCorrect, q);
+    }
+
+    function showFeedbackBanner(isCorrect, q) {
+      const fbBox = document.getElementById('q-feedback-box');
+      const exp = q.explanation;
+      const isRevealed = Boolean(appState.revealedSolutions && appState.revealedSolutions[q.id]);
+
+      if (isCorrect) {
+        if (q.type === 'essay') {
+          showEssayRubricBanner(q.rubric, exp);
+          return;
+        }
+        if (q.type === 'mixed_29') {
+          showEssayRubricBanner(q.answers.rubric, exp);
+          return;
+        }
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50 text-emerald-950 space-y-3';
+        fbBox.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-emerald-800 text-base">
+            <span>🎉 Benar! Jawaban kamu tepat.</span>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-emerald-200 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-900 flex items-center gap-1.5">
+              <span>📘 Pembahasan Jawaban</span>
+            </div>
+            <p class="text-slate-600"><strong class="text-slate-800">Konsep / Rumus:</strong> ${exp.concept}</p>
+            <div class="text-slate-700 leading-relaxed"><strong class="text-slate-800 block mb-0.5">Langkah Penyelesaian:</strong>${exp.steps}</div>
+            <div class="pt-1.5 border-t border-emerald-100 font-bold text-emerald-800">
+              Jawaban Akhir: ${exp.finalAnswer}
+            </div>
+          </div>
+        `;
+      } else {
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 border border-crimson-200 bg-crimson-50 text-crimson-950 space-y-3';
+        fbBox.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-crimson-800 text-base">
+            <span>Belum tepat, coba pahami kembali pembahasannya.</span>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-crimson-200 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-crimson-800">📘 Panduan Konsep &amp; Cara Penyelesaian</div>
+            <p class="text-slate-600"><strong class="text-slate-800">Konsep / Rumus:</strong> ${exp.concept}</p>
+            <div class="text-slate-700 leading-relaxed"><strong class="text-slate-800 block mb-0.5">Cara Menyelesaikan:</strong>${exp.guide}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openHintModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-crimson-200 text-crimson-700 hover:bg-crimson-100 text-xs font-bold transition">
+              <span>💡 Lihat Petunjuk Materi</span>
+            </button>
+            ${!isRevealed ? `
+              <button onclick="revealFullSolution('${q.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                <span>📖 Lihat Pembahasan Lengkap</span>
+              </button>
+            ` : ''}
+          </div>
+          ${isRevealed ? `
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 text-xs sm:text-sm animate-fade">
+              <div class="font-bold text-emerald-900">✅ Pembahasan Lengkap &amp; Kunci Jawaban</div>
+              <div class="text-slate-800 leading-relaxed">${exp.steps}</div>
+              <div class="pt-1.5 border-t border-emerald-200 font-bold text-emerald-800">
+                Jawaban Akhir yang Tepat: ${exp.finalAnswer}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+    }
+
+    function revealFullSolution(qId) {
+      if (!appState.revealedSolutions) appState.revealedSolutions = {};
+      appState.revealedSolutions[qId] = true;
+      saveState();
+      const q = QUESTIONS[appState.currentQIndex];
+      showFeedbackBanner(false, q);
+    }
+
+    function showEssayRubricBanner(rubricItems, exp) {
+      const fbBox = document.getElementById('q-feedback-box');
+      fbBox.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50 text-emerald-950 space-y-2.5';
+      fbBox.innerHTML = `
+        <div class="font-bold text-emerald-800 text-sm sm:text-base">
+          🎉 Jawaban Tercatat! Bandingkan penjelasanmu dengan Pembahasan &amp; Rubrik Penilaian berikut:
+        </div>
+        ${exp ? `<p class="text-xs sm:text-sm text-emerald-900"><strong>Konsep:</strong> ${exp.concept}</p>` : ''}
+        <ul class="list-disc list-inside text-xs sm:text-sm text-emerald-900 space-y-1 bg-white p-3.5 rounded-xl border border-emerald-200">
+          ${rubricItems.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MATERIAL HINT POP-UP MODAL
+    // =========================================================================
+    function openHintModal() {
+      const q = QUESTIONS[appState.currentQIndex];
+      document.getElementById('hint-modal-title').textContent = `💡 ${q.hint.title}`;
+      document.getElementById('hint-modal-body').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">Key Formula / Rule</span>
+          <p class="font-mono font-bold text-emerald-950 text-sm mt-1">${q.hint.rule}</p>
+        </div>
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Step-by-Step Clue</span>
+          <p class="text-slate-700 text-sm leading-relaxed">${q.hint.clue}</p>
+        </div>
+      `;
+      const modal = document.getElementById('hint-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHintModal() {
+      const modal = document.getElementById('hint-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeHintOnBackdrop(event) {
+      if (event.target.id === 'hint-modal') closeHintModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeHintModal();
+    });
+
+    // =========================================================================
+    // 11. RESULTS SUMMARY & RESET HANDLERS
+    // =========================================================================
+    function renderResultsView() {
+      const total = QUESTIONS.length;
+      const statuses = Object.values(appState.questionStatus);
+      const correctCount = statuses.filter(s => s === 'correct').length;
+      const incorrectCount = statuses.filter(s => s === 'incorrect').length;
+      const attemptedCount = correctCount + incorrectCount;
+      const unansweredCount = total - attemptedCount;
+      const pct = Math.round((correctCount / total) * 100);
+
+      document.getElementById('results-percentage').textContent = `${pct}%`;
+      document.getElementById('results-score-fraction').textContent = `${correctCount} of ${total} questions completed`;
+      document.getElementById('stat-attempted').textContent = attemptedCount;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-incorrect').textContent = incorrectCount;
+      document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+      let msg = 'Great start! Keep practicing the remaining questions and use the Material Hints whenever you need a refresher.';
+      if (pct === 100) msg = 'Outstanding! You have mastered all 38 questions. You are completely ready for your exam!';
+      else if (pct >= 75) msg = 'Fantastic progress! Review any remaining questions to reach 100% mastery.';
+      else if (pct >= 40) msg = 'Good effort! Keep working through each topic step by step without a calculator.';
+
+      document.getElementById('results-motivation').textContent = msg;
+
+      const reviewBtn = document.getElementById('btn-review-incorrect');
+      reviewBtn.disabled = incorrectCount === 0;
+      reviewBtn.classList.toggle('opacity-40', incorrectCount === 0);
+      reviewBtn.classList.toggle('pointer-events-none', incorrectCount === 0);
+    }
+
+    function reviewIncorrectQuestion() {
+      const firstIncorrectIdx = QUESTIONS.findIndex(q => appState.questionStatus[q.id] === 'incorrect');
+      if (firstIncorrectIdx !== -1) {
+        appState.currentQIndex = firstIncorrectIdx;
+        switchView('practice');
+      }
+    }
+
+    function promptResetProgress() {
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function cancelResetProgress() {
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      appState.userAnswers = {};
+      appState.questionStatus = {};
+      appState.revealedSolutions = {};
+      appState.currentQIndex = 0;
+      saveState();
+      cancelResetProgress();
+      switchView('practice');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchView(appState.currentView || 'home');
+    });
+  </script>
+</body>
+</html>
